@@ -3,6 +3,7 @@ import type { LucideIcon } from 'lucide-react';
 import { Coffee, CupSoda, Heart, ImageUp, Monitor, Package2, Search, Shirt, ShoppingBag, Sparkles, Star, Upload } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { BrandLogo } from '../components/BrandLogo';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { routes } from '../lib/routes';
 import { useReveal } from '../hooks/useReveal';
@@ -149,9 +150,7 @@ export function ProductsPage() {
       <style>{productsStyles}</style>
 
       <nav>
-        <Link to={routes.home} className="logo">
-          Roompi-Hub <span className="logo-pill">Beta</span>
-        </Link>
+        <BrandLogo />
         <ul className="nav-links">
           <li><Link to={routes.home}>Siswa Belajar</Link></li>
           <li><Link to={routes.products} className="active">Produk</Link></li>
@@ -344,7 +343,6 @@ nav {
   box-shadow: 0 2px 30px rgba(10,26,15,0.06);
 }
 .logo { font-family: 'Fraunces', serif; font-weight: 900; font-size: 21px; color: var(--dark); text-decoration: none; display: flex; align-items: center; gap: 10px; }
-.logo-pill { background: var(--lime); color: var(--dark); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 100px; }
 .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
 .nav-links a { font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; padding: 8px 16px; border-radius: 100px; transition: all .2s; }
 .nav-links a:hover, .nav-links a.active { color: var(--dark); background: rgba(123,190,112,0.2); }

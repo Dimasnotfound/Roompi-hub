@@ -13,11 +13,13 @@ import {
   ShoppingBag,
   Sparkles,
   Star,
-  UploadCloud,
   Users,
 } from 'lucide-react';
-import { ChangeEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import roompiHeroImage from '../assets/roompi-login-hero.png';
+import roompiLogo from '../assets/roompi-logo-app.png';
+import { BrandLogo } from '../components/BrandLogo';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { routes } from '../lib/routes';
 import { useReveal } from '../hooks/useReveal';
@@ -83,7 +85,6 @@ export function HomePage() {
 
   const statsRowRef = useRef<HTMLDivElement>(null);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [heroImage, setHeroImage] = useState<string>('');
   const [statValues, setStatValues] = useState([0, 0, 0, 0]);
   const [countStarted, setCountStarted] = useState(false);
 
@@ -158,27 +159,12 @@ export function HomePage() {
     [statValues],
   );
 
-  const handleHeroImage = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) {
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = (loadEvent) => {
-      setHeroImage(String(loadEvent.target?.result ?? ''));
-    };
-    reader.readAsDataURL(file);
-  };
-
   return (
     <>
       <style>{homeStyles}</style>
 
       <nav id="navbar" className={isScrolled ? 'scrolled' : ''}>
-        <Link to={routes.home} className="logo">
-          Roompi-Hub <span className="logo-pill">Beta</span>
-        </Link>
+        <BrandLogo />
         <ul className="nav-links">
           <li><Link to={routes.home} className="active">Siswa Belajar</Link></li>
           <li><Link to={routes.products}>Produk</Link></li>
@@ -231,21 +217,8 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className={`hero-image-slot ${heroImage ? 'has-image' : ''}`} id="heroSlot">
-            <input type="file" accept="image/*" id="heroFileInput" onChange={handleHeroImage} />
-            <img className={`slot-preview ${heroImage ? 'visible' : ''}`} id="slotPreview" src={heroImage} alt="Hero" />
-            {!heroImage ? (
-              <div className="slot-placeholder" id="slotPlaceholder">
-                <div className="slot-icon"><UploadCloud size={30} /></div>
-                <div className="slot-title">Upload Gambar Hero</div>
-                <div className="slot-hint">
-                  Klik atau drag &amp; drop gambar
-                  <br />
-                  untuk mengganti area ini
-                </div>
-                <div className="slot-tag">PNG / JPG / WEBP</div>
-              </div>
-            ) : null}
+          <div className="hero-image-slot" id="heroSlot">
+            <img className="slot-preview visible" id="slotPreview" src={roompiHeroImage} alt="Roompi hero" />
           </div>
         </div>
       </section>
@@ -367,7 +340,8 @@ export function HomePage() {
         <div className="footer-grid">
           <div>
             <div className="footer-logo">
-              Roompi-Hub <span className="fp">Beta</span>
+              <img src={roompiLogo} alt="Roompi logo" className="footer-logo-icon" />
+              <span>Roompi-Hub</span>
             </div>
             <div className="footer-desc">
               Platform kolaborasi digital untuk tenant, mentor, dan kelas kewirausahaan Indonesia.
@@ -463,17 +437,6 @@ nav.scrolled { box-shadow: 0 2px 40px rgba(10,26,15,0.08); }
   text-decoration: none;
   display: flex; align-items: center; gap: 10px;
   letter-spacing: -0.3px;
-}
-.logo-pill {
-  background: var(--lime);
-  color: var(--dark);
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 3px 8px;
-  border-radius: 100px;
 }
 .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
 .nav-links a {
@@ -596,54 +559,19 @@ h1 .accent { color: var(--green); font-style: italic; }
   position: relative; z-index: 1;
   width: calc(100% - 80px);
   max-width: 520px;
-  aspect-ratio: 4/3;
-  border-radius: var(--rxl);
-  border: 2.5px dashed rgba(74,173,90,0.35);
-  background: rgba(255,255,255,0.6);
-  backdrop-filter: blur(10px);
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
-  gap: 14px;
-  cursor: pointer;
-  transition: all .3s;
-  overflow: hidden;
-  box-shadow: 0 20px 60px rgba(10,26,15,0.10);
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
 }
-.hero-image-slot:hover { border-color: var(--green); background: rgba(255,255,255,0.75); transform: scale(1.01); }
-.hero-image-slot.has-image { border-style: solid; border-color: transparent; }
 .slot-preview {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  border-radius: calc(var(--rxl) - 2px);
-  display: none;
-}
-.slot-preview.visible { display: block; }
-.slot-placeholder {
-  display: flex; flex-direction: column; align-items: center; gap: 12px;
-  padding: 40px;
-  text-align: center;
-  pointer-events: none;
-}
-.slot-icon {
-  width: 64px; height: 64px;
-  border-radius: 20px;
-  background: rgba(74,173,90,0.12);
-  display: flex; align-items: center; justify-content: center;
-}
-.slot-title { font-weight: 700; font-size: 17px; color: var(--dark); }
-.slot-hint { font-size: 13px; color: var(--muted); line-height: 1.5; }
-.slot-tag {
-  background: var(--lime);
-  color: var(--dark);
-  font-size: 11px; font-weight: 700;
-  padding: 4px 12px;
-  border-radius: 100px;
-  letter-spacing: 0.04em;
-}
-.hero-image-slot input[type='file'] {
-  position: absolute; inset: 0;
-  opacity: 0; cursor: pointer;
-  width: 100%; height: 100%;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0;
+  display: block;
+  filter: drop-shadow(0 24px 48px rgba(10,26,15,0.14));
 }
 .hero-badge-float {
   position: absolute; z-index: 2;
@@ -911,7 +839,7 @@ footer {
   margin-bottom: 12px;
   display: flex; align-items: center; gap: 8px;
 }
-.footer-logo .fp { background: var(--lime); color: var(--dark); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 100px; }
+.footer-logo-icon { width: 34px; height: 34px; object-fit: contain; flex-shrink: 0; display: block; }
 .footer-desc { font-size: 14px; color: rgba(198,225,189,0.4); line-height: 1.7; max-width: 260px; }
 .footer-col h5 {
   font-size: 12px; font-weight: 700;

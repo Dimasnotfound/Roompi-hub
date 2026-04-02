@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { BrandLogo } from '../components/BrandLogo';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { routes } from '../lib/routes';
 import { useReveal } from '../hooks/useReveal';
@@ -155,7 +156,7 @@ export function ClassesPage() {
       <style>{classesStyles}</style>
 
       <nav>
-        <Link to={routes.home} className="logo">Roompi-Hub <span className="logo-pill">Beta</span></Link>
+        <BrandLogo />
         <ul className="nav-links">
           <li><Link to={routes.home}>Siswa Belajar</Link></li>
           <li><Link to={routes.products}>Produk</Link></li>
@@ -302,7 +303,6 @@ const classesStyles = `
 body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--off); color: var(--text); }
 nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 68px; background: rgba(238,243,236,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(74,173,90,0.1); box-shadow: 0 2px 30px rgba(10,26,15,0.06); }
 .logo { font-family: 'Fraunces', serif; font-weight: 900; font-size: 21px; color: var(--dark); text-decoration: none; display: flex; align-items: center; gap: 10px; }
-.logo-pill { background: var(--lime); color: var(--dark); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 100px; }
 .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
 .nav-links a { font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; padding: 8px 16px; border-radius: 100px; transition: all .2s; }
 .nav-links a:hover, .nav-links a.active { color: var(--dark); background: rgba(123,190,112,0.2); }
