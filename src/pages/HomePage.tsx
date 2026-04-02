@@ -1,50 +1,83 @@
+import type { LucideIcon } from 'lucide-react';
+import {
+  ArrowRight,
+  Award,
+  BookOpenText,
+  FileText,
+  FlaskConical,
+  GraduationCap,
+  Handshake,
+  Heart,
+  MessageSquareText,
+  Rocket,
+  ShoppingBag,
+  Sparkles,
+  Star,
+  UploadCloud,
+  Users,
+} from 'lucide-react';
 import { ChangeEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useReveal } from '../hooks/useReveal';
 
+type FeatureCard = {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  href: string;
+  label: string;
+  delayClass: string;
+};
+
+type AboutCard = {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+};
+
 const statTargets = [340, 120, 2400, 48] as const;
 const statSuffixes = ['+', '+', 'K', ''] as const;
 
-const featureCards = [
+const featureCards: FeatureCard[] = [
   {
-    icon: '???',
+    icon: ShoppingBag,
     title: 'Marketplace Produk',
     description:
       'Upload dan promosikan produk bisnis kamu kepada seluruh komunitas. Temukan pembeli, reseller, dan mitra kolaborasi.',
     href: '/produk.html',
-    label: 'Lihat Produk ?',
+    label: 'Lihat Produk',
     delayClass: '',
   },
   {
-    icon: '??',
+    icon: MessageSquareText,
     title: 'Forum Diskusi',
     description:
       'Ruang terbuka untuk berbagi pengalaman, bertanya, dan berdiskusi tentang dunia kewirausahaan bersama sesama member.',
     href: '/forum.html',
-    label: 'Masuk Forum ?',
+    label: 'Masuk Forum',
     delayClass: 'reveal-delay-1',
   },
   {
-    icon: '??',
+    icon: GraduationCap,
     title: 'Kelas Kewirausahaan',
     description:
       'Ikuti kelas dari mentor berpengalaman. Dari branding, keuangan, hingga strategi digital marketing untuk bisnis kamu.',
     href: '/kelas.html',
-    label: 'Lihat Kelas ?',
+    label: 'Lihat Kelas',
     delayClass: 'reveal-delay-2',
   },
-] as const;
+];
 
-const aboutCards = [
-  ['??', 'Kolaborasi', 'Jaringan antar tenant dan mentor yang kuat'],
-  ['??', 'Berbasis Riset', 'Dikembangkan dari penelitian ilmiah'],
-  ['??', 'Komunitas', 'Ekosistem yang terus berkembang'],
-  ['??', 'Impact Nyata', 'Mendorong pertumbuhan UMKM'],
-] as const;
+const aboutCards: AboutCard[] = [
+  { icon: Handshake, title: 'Kolaborasi', description: 'Jaringan antar tenant dan mentor yang kuat' },
+  { icon: FlaskConical, title: 'Berbasis Riset', description: 'Dikembangkan dari penelitian ilmiah' },
+  { icon: Users, title: 'Komunitas', description: 'Ekosistem yang terus berkembang' },
+  { icon: Rocket, title: 'Impact Nyata', description: 'Mendorong pertumbuhan UMKM' },
+];
 
 export function HomePage() {
-  useDocumentTitle('Roompi-Hub — Platform Kolaborasi Tenant, Mentor & Kelas');
+  useDocumentTitle('Roompi-Hub - Platform Kolaborasi Tenant, Mentor & Kelas');
   useReveal();
 
   const statsRowRef = useRef<HTMLDivElement>(null);
@@ -146,25 +179,11 @@ export function HomePage() {
           Roompi-Hub <span className="logo-pill">Beta</span>
         </Link>
         <ul className="nav-links">
-          <li>
-            <Link to="/index.html" className="active">
-              Home
-            </Link>
-          </li>
-          <li>
-            <Link to="/produk.html">Produk</Link>
-          </li>
-          <li>
-            <Link to="/forum.html">Forum</Link>
-          </li>
-          <li>
-            <Link to="/kelas.html">Kelas</Link>
-          </li>
-          <li>
-            <a href="#" className="nav-cta">
-              Bergabung
-            </a>
-          </li>
+          <li><Link to="/index.html" className="active">Home</Link></li>
+          <li><Link to="/produk.html">Produk</Link></li>
+          <li><Link to="/forum.html">Forum</Link></li>
+          <li><Link to="/kelas.html">Kelas</Link></li>
+          <li><a href="#" className="nav-cta">Bergabung</a></li>
         </ul>
       </nav>
 
@@ -187,24 +206,24 @@ export function HomePage() {
           </p>
           <div className="hero-actions">
             <Link to="/kelas.html" className="btn-primary">
-              ?? Mulai Belajar
+              <GraduationCap size={18} /> Mulai Belajar
             </Link>
             <Link to="/produk.html" className="btn-outline">
-              Jelajahi Produk ?
+              Jelajahi Produk <ArrowRight size={16} />
             </Link>
           </div>
         </div>
 
         <div className="hero-right">
           <div className="hero-badge-float hbf1">
-            <div className="hbf-icon">??</div>
+            <div className="hbf-icon"><Award size={22} /></div>
             <div className="hbf-text">
               <strong>Top Mentor</strong>
               <span>48 mentor aktif</span>
             </div>
           </div>
           <div className="hero-badge-float hbf2">
-            <div className="hbf-icon">?</div>
+            <div className="hbf-icon"><Star size={22} /></div>
             <div className="hbf-text">
               <strong>4.9 Rating</strong>
               <span>Dari 1.2k ulasan</span>
@@ -216,7 +235,7 @@ export function HomePage() {
             <img className={`slot-preview ${heroImage ? 'visible' : ''}`} id="slotPreview" src={heroImage} alt="Hero" />
             {!heroImage ? (
               <div className="slot-placeholder" id="slotPlaceholder">
-                <div className="slot-icon">???</div>
+                <div className="slot-icon"><UploadCloud size={30} /></div>
                 <div className="slot-title">Upload Gambar Hero</div>
                 <div className="slot-hint">
                   Klik atau drag &amp; drop gambar
@@ -232,25 +251,25 @@ export function HomePage() {
 
       <div className="stats-row" ref={statsRowRef}>
         <div className="stat-box reveal">
-          <div className="stat-icon">??</div>
+          <div className="stat-icon"><Users size={18} /></div>
           <div className="stat-number">{displayStats[0]}</div>
           <div className="stat-label">Tenant Aktif</div>
           <div className="stat-sub">Bergabung bulan ini</div>
         </div>
         <div className="stat-box reveal reveal-delay-1">
-          <div className="stat-icon">??</div>
+          <div className="stat-icon"><GraduationCap size={18} /></div>
           <div className="stat-number">{displayStats[1]}</div>
           <div className="stat-label">Kelas Berjalan</div>
           <div className="stat-sub">Dari berbagai bidang</div>
         </div>
         <div className="stat-box reveal reveal-delay-2">
-          <div className="stat-icon">??</div>
+          <div className="stat-icon"><MessageSquareText size={18} /></div>
           <div className="stat-number">{displayStats[2]}</div>
           <div className="stat-label">Forum Diskusi</div>
           <div className="stat-sub">Topik aktif hari ini</div>
         </div>
         <div className="stat-box reveal reveal-delay-3">
-          <div className="stat-icon">?</div>
+          <div className="stat-icon"><Award size={18} /></div>
           <div className="stat-number">{displayStats[3]}</div>
           <div className="stat-label">Mentor Terverifikasi</div>
           <div className="stat-sub">Pakar di bidangnya</div>
@@ -258,35 +277,38 @@ export function HomePage() {
       </div>
 
       <div className="section-wrap bg-off" style={{ paddingTop: 0 }}>
-        <div className="section-tag">? Fitur Platform</div>
+        <div className="section-tag"><Sparkles size={14} /> Fitur Platform</div>
         <h2 className="section-h">
           Semua yang Kamu
           <br />
           Butuhkan Ada di Sini
         </h2>
         <p className="section-sub">
-          Roompi-Hub menyatukan ekosistem kewirausahaan — dari showcase produk, ruang diskusi, hingga kelas
+          Roompi-Hub menyatukan ekosistem kewirausahaan - dari showcase produk, ruang diskusi, hingga kelas
           bersama mentor terbaik.
         </p>
 
         <div className="features-grid">
-          {featureCards.map((card) => (
-            <div key={card.title} className={`feat-card reveal ${card.delayClass}`.trim()}>
-              <div className="feat-icon">{card.icon}</div>
-              <div className="feat-title">{card.title}</div>
-              <div className="feat-desc">{card.description}</div>
-              <Link to={card.href} className="feat-link">
-                {card.label}
-              </Link>
-            </div>
-          ))}
+          {featureCards.map((card) => {
+            const Icon = card.icon;
+            return (
+              <div key={card.title} className={`feat-card reveal ${card.delayClass}`.trim()}>
+                <div className="feat-icon"><Icon size={24} /></div>
+                <div className="feat-title">{card.title}</div>
+                <div className="feat-desc">{card.description}</div>
+                <Link to={card.href} className="feat-link">
+                  {card.label} <ArrowRight size={16} />
+                </Link>
+              </div>
+            );
+          })}
         </div>
       </div>
 
       <div className="about-strip reveal">
         <div>
           <div className="section-tag" style={{ background: 'rgba(168,255,62,0.1)', color: 'var(--lime)' }}>
-            ?? Tentang Kami
+            <BookOpenText size={14} /> Tentang Kami
           </div>
           <h2 className="section-h light">
             Dibangun dari Riset
@@ -310,17 +332,20 @@ export function HomePage() {
             className="btn-primary"
             style={{ width: 'fit-content' }}
           >
-            ?? Publikasi Ilmiah ?
+            <FileText size={18} /> Publikasi Ilmiah <ArrowRight size={16} />
           </a>
         </div>
         <div className="about-visual-grid">
-          {aboutCards.map(([emoji, title, description]) => (
-            <div key={title} className="avc">
-              <div className="avc-emoji">{emoji}</div>
-              <div className="avc-t">{title}</div>
-              <div className="avc-d">{description}</div>
-            </div>
-          ))}
+          {aboutCards.map((card) => {
+            const Icon = card.icon;
+            return (
+              <div key={card.title} className="avc">
+                <div className="avc-emoji"><Icon size={28} /></div>
+                <div className="avc-t">{card.title}</div>
+                <div className="avc-d">{card.description}</div>
+              </div>
+            );
+          })}
         </div>
       </div>
 
@@ -329,10 +354,10 @@ export function HomePage() {
         <p>Daftar gratis dan mulai perjalanan kewirausahaan bersama ratusan member Roompi-Hub.</p>
         <div className="cta-actions">
           <a href="#" className="btn-dark">
-            ?? Daftar Sekarang
+            <Rocket size={18} /> Daftar Sekarang
           </a>
           <Link to="/kelas.html" className="btn-ghost-dark">
-            Jelajahi Kelas ?
+            Jelajahi Kelas <ArrowRight size={16} />
           </Link>
         </div>
       </div>
@@ -377,12 +402,12 @@ export function HomePage() {
         </div>
         <div className="footer-bottom">
           <span>
-            © 2025 Roompi-Hub · Dari{' '}
+            (c) 2025 Roompi-Hub - Dari{' '}
             <a href="https://jurnal.itsm.ac.id/index.php/jpm/article/view/1232" target="_blank" rel="noreferrer">
               JPM ITSM
             </a>
           </span>
-          <span>Made with ?? for UMKM Indonesia</span>
+          <span>Made with <Heart size={14} style={{ verticalAlign: 'text-bottom' }} /> for UMKM Indonesia</span>
         </div>
       </footer>
     </>
@@ -603,7 +628,6 @@ h1 .accent { color: var(--green); font-style: italic; }
   border-radius: 20px;
   background: rgba(45,189,90,0.12);
   display: flex; align-items: center; justify-content: center;
-  font-size: 28px;
 }
 .slot-title { font-weight: 700; font-size: 17px; color: var(--dark); }
 .slot-hint { font-size: 13px; color: var(--muted); line-height: 1.5; }
@@ -632,7 +656,7 @@ h1 .accent { color: var(--green); font-style: italic; }
 .hbf1 { top: 80px; left: 30px; animation-delay: 0s; }
 .hbf2 { bottom: 80px; right: 30px; animation-delay: 2s; }
 @keyframes floatBadge { from { transform: translateY(0); } to { transform: translateY(-10px); } }
-.hbf-icon { font-size: 22px; }
+.hbf-icon { display: inline-flex; align-items: center; justify-content: center; }
 .hbf-text strong { display: block; font-size: 15px; font-weight: 800; color: var(--dark); }
 .hbf-text span { font-size: 11px; color: var(--muted); }
 .stats-row {
@@ -671,7 +695,6 @@ h1 .accent { color: var(--green); font-style: italic; }
   border-radius: 12px;
   background: rgba(168,255,62,0.12);
   display: flex; align-items: center; justify-content: center;
-  font-size: 18px;
   margin-bottom: 4px;
 }
 .stat-number {
@@ -753,9 +776,9 @@ h2.section-h.light { color: white; }
   border-radius: 16px;
   background: var(--lime3);
   display: flex; align-items: center; justify-content: center;
-  font-size: 24px;
   margin-bottom: 20px;
 }
+.feat-icon svg, .avc-emoji svg, .hbf-icon svg, .slot-icon svg, .stat-icon svg { flex-shrink: 0; }
 .feat-title {
   font-family: 'Fraunces', serif;
   font-size: 20px; font-weight: 700;
@@ -767,9 +790,7 @@ h2.section-h.light { color: white; }
   font-size: 13px; font-weight: 700;
   color: var(--green); text-decoration: none;
   display: inline-flex; align-items: center; gap: 6px;
-  transition: gap .2s;
 }
-.feat-link:hover { gap: 10px; }
 .about-strip {
   background: var(--dark);
   border-radius: var(--rxl);
@@ -829,7 +850,7 @@ h2.section-h.light { color: white; }
 .avc:hover { transform: translateY(-4px); background: rgba(255,255,255,0.07); }
 .avc:nth-child(2) { margin-top: 20px; }
 .avc:nth-child(4) { margin-top: -20px; }
-.avc-emoji { font-size: 28px; margin-bottom: 10px; }
+.avc-emoji { margin-bottom: 10px; color: white; }
 .avc-t { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 700; color: white; margin-bottom: 6px; }
 .avc-d { font-size: 12px; color: rgba(197,255,107,0.45); line-height: 1.55; }
 .cta-wrap {

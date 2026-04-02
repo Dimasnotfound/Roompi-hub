@@ -1,4 +1,26 @@
 import type { CSSProperties } from 'react';
+import type { LucideIcon } from 'lucide-react';
+import {
+  BadgeCheck,
+  BookOpenCheck,
+  BookOpenText,
+  Bookmark,
+  BookmarkCheck,
+  Clock3,
+  GraduationCap,
+  Handshake,
+  Heart,
+  Megaphone,
+  Palette,
+  Rocket,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Store,
+  Users,
+  WalletCards,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -17,7 +39,7 @@ type Mentor = {
 };
 
 type ClassCard = {
-  emoji: string;
+  icon: LucideIcon;
   thumbClass: string;
   levelClass: string;
   levelLabel: string;
@@ -37,74 +59,86 @@ type ClassCard = {
   delayClass?: string;
 };
 
+type TopicChip = {
+  icon: LucideIcon;
+  label: string;
+};
+
 const mentors: Mentor[] = [
-  { initials: 'RS', bg: 'var(--green)', name: 'Rina Setiawati', role: 'Brand Strategist · 12 thn exp', classes: '8', rating: '4.9?', students: '1.2K' },
-  { initials: 'AB', bg: '#5B4FD8', name: 'Andi Baskoro', role: 'Digital Marketing Expert · 9 thn', classes: '12', rating: '4.8?', students: '2.4K', delayClass: 'd1' },
-  { initials: 'DK', bg: '#E8C547', color: '#0A1A0F', name: 'Dewi Kartika', role: 'Finance Consultant · 15 thn', classes: '6', rating: '4.9?', students: '890', delayClass: 'd2' },
-  { initials: 'YP', bg: '#E84393', name: 'Yusuf Pratama', role: 'Startup Founder · 8 thn', classes: '5', rating: '4.7?', students: '640', delayClass: 'd3' },
+  { initials: 'RS', bg: 'var(--green)', name: 'Rina Setiawati', role: 'Brand Strategist - 12 thn exp', classes: '8', rating: '4.9', students: '1.2K' },
+  { initials: 'AB', bg: '#5B4FD8', name: 'Andi Baskoro', role: 'Digital Marketing Expert - 9 thn', classes: '12', rating: '4.8', students: '2.4K', delayClass: 'd1' },
+  { initials: 'DK', bg: '#E8C547', color: '#0A1A0F', name: 'Dewi Kartika', role: 'Finance Consultant - 15 thn', classes: '6', rating: '4.9', students: '890', delayClass: 'd2' },
+  { initials: 'YP', bg: '#E84393', name: 'Yusuf Pratama', role: 'Startup Founder - 8 thn', classes: '5', rating: '4.7', students: '640', delayClass: 'd3' },
 ];
 
 const classCards: ClassCard[] = [
   {
-    emoji: '???', thumbClass: 'kt1', levelClass: 'lv-pemula', levelLabel: 'Pemula', priceClass: 'price-free', priceLabel: 'GRATIS',
+    icon: Palette, thumbClass: 'kt1', levelClass: 'lv-pemula', levelLabel: 'Pemula', priceClass: 'price-free', priceLabel: 'GRATIS',
     mentorInitials: 'RS', mentorStyle: { background: 'var(--green)' }, mentorName: 'Rina Setiawati', mentorRole: 'Brand Strategist',
     title: 'Membangun Brand UMKM yang Kuat & Autentik', description: 'Pelajari cara membangun identitas brand yang memorable dan relevan untuk pasar Indonesia modern.',
-    tags: ['Branding', 'UMKM', 'Identitas'], rating: '? 4.9', duration: '? 8 Jam', students: '?? 1.2K', progress: '78%',
+    tags: ['Branding', 'UMKM', 'Identitas'], rating: '4.9', duration: '8 Jam', students: '1.2K', progress: '78%',
   },
   {
-    emoji: '??', thumbClass: 'kt2', levelClass: 'lv-menengah', levelLabel: 'Menengah', priceClass: 'price-paid', priceLabel: 'Rp 149K',
+    icon: Megaphone, thumbClass: 'kt2', levelClass: 'lv-menengah', levelLabel: 'Menengah', priceClass: 'price-paid', priceLabel: 'Rp 149K',
     mentorInitials: 'AB', mentorStyle: { background: '#5B4FD8' }, mentorName: 'Andi Baskoro', mentorRole: 'Digital Marketing',
     title: 'Social Media Marketing untuk Bisnis Lokal', description: 'Kuasai strategi konten TikTok, Instagram, dan marketplace untuk meningkatkan penjualan secara drastis.',
-    tags: ['TikTok', 'Instagram', 'Konten'], rating: '? 4.8', duration: '? 12 Jam', students: '?? 2.4K', progress: '60%', delayClass: 'd1',
+    tags: ['TikTok', 'Instagram', 'Konten'], rating: '4.8', duration: '12 Jam', students: '2.4K', progress: '60%', delayClass: 'd1',
   },
   {
-    emoji: '??', thumbClass: 'kt3', levelClass: 'lv-lanjutan', levelLabel: 'Lanjutan', priceClass: 'price-paid', priceLabel: 'Rp 199K',
+    icon: WalletCards, thumbClass: 'kt3', levelClass: 'lv-lanjutan', levelLabel: 'Lanjutan', priceClass: 'price-paid', priceLabel: 'Rp 199K',
     mentorInitials: 'DK', mentorStyle: { background: '#E8C547', color: '#0A1A0F' }, mentorName: 'Dewi Kartika', mentorRole: 'Finance Consultant',
     title: 'Manajemen Keuangan & Akses Modal UMKM', description: 'Kelola arus kas, buat laporan keuangan, dan pelajari cara mengakses KUR serta investor angel.',
-    tags: ['Keuangan', 'KUR', 'Investor'], rating: '? 4.9', duration: '? 10 Jam', students: '?? 890', delayClass: 'd2',
+    tags: ['Keuangan', 'KUR', 'Investor'], rating: '4.9', duration: '10 Jam', students: '890', delayClass: 'd2',
   },
   {
-    emoji: '??', thumbClass: 'kt4', levelClass: 'lv-pemula', levelLabel: 'Pemula', priceClass: 'price-free', priceLabel: 'GRATIS',
+    icon: Rocket, thumbClass: 'kt4', levelClass: 'lv-pemula', levelLabel: 'Pemula', priceClass: 'price-free', priceLabel: 'GRATIS',
     mentorInitials: 'YP', mentorStyle: { background: '#E84393' }, mentorName: 'Yusuf Pratama', mentorRole: 'Startup Founder',
     title: 'Validasi Ide Bisnis dengan Lean Startup', description: 'Uji ide bisnismu sebelum invest besar. Pelajari MVP, customer discovery, dan kapan harus pivot.',
-    tags: ['Lean Startup', 'MVP', 'Validasi'], rating: '? 4.7', duration: '? 6 Jam', students: '?? 640',
+    tags: ['Lean Startup', 'MVP', 'Validasi'], rating: '4.7', duration: '6 Jam', students: '640',
   },
   {
-    emoji: '??', thumbClass: 'kt5', levelClass: 'lv-menengah', levelLabel: 'Menengah', priceClass: 'price-paid', priceLabel: 'Rp 99K',
+    icon: Handshake, thumbClass: 'kt5', levelClass: 'lv-menengah', levelLabel: 'Menengah', priceClass: 'price-paid', priceLabel: 'Rp 99K',
     mentorInitials: 'MF', mentorStyle: { background: '#1A9944' }, mentorName: 'Maya Fitriani', mentorRole: 'Business Developer',
     title: 'Negosiasi & Networking untuk Wirausahawan', description: 'Bangun relasi bisnis yang kuat dan kuasai seni negosiasi untuk deal yang menguntungkan kedua pihak.',
-    tags: ['Negosiasi', 'Networking', 'Relasi'], rating: '? 4.8', duration: '? 7 Jam', students: '?? 520', delayClass: 'd1',
+    tags: ['Negosiasi', 'Networking', 'Relasi'], rating: '4.8', duration: '7 Jam', students: '520', delayClass: 'd1',
   },
   {
-    emoji: '??', thumbClass: 'kt6', levelClass: 'lv-lanjutan', levelLabel: 'Lanjutan', priceClass: 'price-paid', priceLabel: 'Rp 249K',
+    icon: Store, thumbClass: 'kt6', levelClass: 'lv-lanjutan', levelLabel: 'Lanjutan', priceClass: 'price-paid', priceLabel: 'Rp 249K',
     mentorInitials: 'SN', mentorStyle: { background: '#A8FF3E', color: '#0A1A0F' }, mentorName: 'Sinta Novita', mentorRole: 'E-Commerce Specialist',
     title: 'Jualan di Tokopedia, Shopee & TikTok Shop', description: 'Optimasi toko online, kelola iklan, dan tingkatkan konversi penjualan di semua marketplace utama.',
-    tags: ['Shopee', 'Tokopedia', 'Ads'], rating: '? 4.9', duration: '? 14 Jam', students: '?? 1.8K', delayClass: 'd2',
+    tags: ['Shopee', 'Tokopedia', 'Ads'], rating: '4.9', duration: '14 Jam', students: '1.8K', delayClass: 'd2',
   },
   {
-    emoji: '??', thumbClass: 'kt7', levelClass: 'lv-pemula', levelLabel: 'Pemula', priceClass: 'price-free', priceLabel: 'GRATIS',
+    icon: Search, thumbClass: 'kt7', levelClass: 'lv-pemula', levelLabel: 'Pemula', priceClass: 'price-free', priceLabel: 'GRATIS',
     mentorInitials: 'BK', mentorStyle: { background: '#0D9488' }, mentorName: 'Budi Kurniawan', mentorRole: 'Business Analyst',
     title: 'Riset Pasar Sederhana untuk UMKM Pemula', description: 'Pelajari cara memahami target pasar, kompetitor, dan peluang bisnis tanpa perlu data mahal.',
-    tags: ['Riset Pasar', 'Kompetitor', 'Data'], rating: '? 4.6', duration: '? 5 Jam', students: '?? 730',
+    tags: ['Riset Pasar', 'Kompetitor', 'Data'], rating: '4.6', duration: '5 Jam', students: '730',
   },
   {
-    emoji: '??', thumbClass: 'kt8', levelClass: 'lv-menengah', levelLabel: 'Menengah', priceClass: 'price-paid', priceLabel: 'Rp 129K',
+    icon: Megaphone, thumbClass: 'kt8', levelClass: 'lv-menengah', levelLabel: 'Menengah', priceClass: 'price-paid', priceLabel: 'Rp 129K',
     mentorInitials: 'FP', mentorStyle: { background: '#7C3AED' }, mentorName: 'Fajar Putra', mentorRole: 'Growth Hacker',
     title: 'SEO & Google Ads untuk Bisnis Lokal', description: 'Tampil di halaman pertama Google dan optimalkan iklan berbayar untuk menarik pelanggan baru setiap hari.',
-    tags: ['SEO', 'Google Ads', 'Traffic'], rating: '? 4.7', duration: '? 9 Jam', students: '?? 580', delayClass: 'd1',
+    tags: ['SEO', 'Google Ads', 'Traffic'], rating: '4.7', duration: '9 Jam', students: '580', delayClass: 'd1',
   },
   {
-    emoji: '??', thumbClass: 'kt9', levelClass: 'lv-lanjutan', levelLabel: 'Lanjutan', priceClass: 'price-paid', priceLabel: 'Rp 299K',
+    icon: BadgeCheck, thumbClass: 'kt9', levelClass: 'lv-lanjutan', levelLabel: 'Lanjutan', priceClass: 'price-paid', priceLabel: 'Rp 299K',
     mentorInitials: 'LR', mentorStyle: { background: '#E8C547', color: '#0A1A0F' }, mentorName: 'Lilis Rahayu', mentorRole: 'Investor Relations',
     title: 'Cara Pitch ke Investor & Dapatkan Funding', description: 'Buat pitch deck yang memikat, pahami term sheet, dan kuasai teknik presentasi yang membuat investor tertarik.',
-    tags: ['Pitching', 'Investor', 'Funding'], rating: '? 4.9', duration: '? 11 Jam', students: '?? 320', delayClass: 'd2',
+    tags: ['Pitching', 'Investor', 'Funding'], rating: '4.9', duration: '11 Jam', students: '320', delayClass: 'd2',
   },
 ];
 
-const topicChips = ['Semua', '?? Branding', '?? Digital Marketing', '?? Keuangan', '?? E-Commerce', '?? Leadership'];
+const topicChips: TopicChip[] = [
+  { icon: BookOpenText, label: 'Semua' },
+  { icon: Palette, label: 'Branding' },
+  { icon: Megaphone, label: 'Digital Marketing' },
+  { icon: WalletCards, label: 'Keuangan' },
+  { icon: Store, label: 'E-Commerce' },
+  { icon: Users, label: 'Leadership' },
+];
 
 export function ClassesPage() {
-  useDocumentTitle('Kelas — Roompi-Hub');
+  useDocumentTitle('Kelas - Roompi-Hub');
   useReveal();
 
   const [activeChip, setActiveChip] = useState(0);
@@ -134,50 +168,55 @@ export function ClassesPage() {
         <div className="hero-wave" />
         <div className="page-hero-inner">
           <div>
-            <div className="page-tag">?? Kelas Kewirausahaan</div>
+            <div className="page-tag"><GraduationCap size={14} /> Kelas Kewirausahaan</div>
             <h1>Belajar dari<br /><em>Mentor Terbaik</em></h1>
             <p>Ratusan kelas dari mentor berpengalaman di bidang kewirausahaan, siap membantumu dari nol sampai sukses.</p>
           </div>
-          <a href="#" className="become-mentor-btn">????? Jadi Mentor ?</a>
+          <a href="#" className="become-mentor-btn"><BadgeCheck size={16} /> Jadi Mentor</a>
         </div>
       </div>
 
       <div className="bootcamp-banner reveal">
         <div>
-          <div className="bb-tag">?? Program Unggulan</div>
+          <div className="bb-tag"><Sparkles size={14} /> Program Unggulan</div>
           <h2>Bootcamp Wirausaha Muda<br />Roompi-Hub 2025</h2>
           <p>Program intensif 3 bulan bersama 10+ mentor terpilih. Dari ideasi, validasi, pitching investor, hingga launching produk nyata.</p>
           <div className="bb-actions">
-            <button className="bb-btn" type="button">?? Daftar Bootcamp</button>
-            <button className="bb-btn-ghost" type="button">Pelajari Lebih ?</button>
+            <button className="bb-btn" type="button"><BookOpenCheck size={16} /> Daftar Bootcamp</button>
+            <button className="bb-btn-ghost" type="button">Pelajari Lebih</button>
           </div>
         </div>
         <div className="bb-info">
           <div className="bb-circle"><div className="bb-num">30</div><div className="bb-sub">Total Kursi</div></div>
-          <div className="bb-label">? 8 kursi tersisa · Batch 3</div>
+          <div className="bb-label">8 kursi tersisa - Batch 3</div>
         </div>
       </div>
 
       <div className="kelas-wrap">
         <div className="kelas-filter">
           <span className="kf-label">Topik:</span>
-          {topicChips.map((chip, index) => (
-            <button key={chip} type="button" className={`kf-chip ${activeChip === index ? 'active' : ''}`} onClick={() => setActiveChip(index)}>{chip}</button>
-          ))}
+          {topicChips.map((chip, index) => {
+            const Icon = chip.icon;
+            return (
+              <button key={chip.label} type="button" className={`kf-chip ${activeChip === index ? 'active' : ''}`} onClick={() => setActiveChip(index)}>
+                <Icon size={14} /> {chip.label}
+              </button>
+            );
+          })}
           <select className="kf-level" defaultValue="Semua Level"><option>Semua Level</option><option>Pemula</option><option>Menengah</option><option>Lanjutan</option></select>
         </div>
 
         <div className="mentor-section">
           <div className="section-head">
-            <h2>????? Mentor Terverifikasi</h2>
-            <a href="#" className="see-all">Lihat Semua Mentor ?</a>
+            <h2><ShieldCheck size={22} /> Mentor Terverifikasi</h2>
+            <a href="#" className="see-all">Lihat Semua Mentor</a>
           </div>
           <div className="mentor-grid">
             {mentors.map((mentor, index) => (
               <div key={mentor.name} className={`mentor-card reveal ${mentor.delayClass ?? ''}`.trim()}>
                 <div className="mentor-avatar" style={{ background: mentor.bg, color: mentor.color ?? 'white' }}>
                   {mentor.initials}
-                  <div className="mentor-verified">?</div>
+                  <div className="mentor-verified"><BadgeCheck size={10} /></div>
                 </div>
                 <div className="mentor-name">{mentor.name}</div>
                 <div className="mentor-role">{mentor.role}</div>
@@ -192,7 +231,7 @@ export function ClassesPage() {
                   style={followingMentors[index] ? { background: 'var(--lime)' } : undefined}
                   onClick={() => setFollowingMentors((current) => current.map((value, itemIndex) => itemIndex === index ? !value : value))}
                 >
-                  {followingMentors[index] ? '? Following' : '+ Follow'}
+                  {followingMentors[index] ? 'Following' : '+ Follow'}
                 </button>
               </div>
             ))}
@@ -201,39 +240,48 @@ export function ClassesPage() {
 
         <div className="kelas-section">
           <div className="section-head">
-            <h2>?? Semua Kelas</h2>
+            <h2><BookOpenText size={22} /> Semua Kelas</h2>
             <span style={{ fontSize: '13px', color: 'var(--muted)' }}><strong style={{ color: 'var(--dark)' }}>120+</strong> kelas tersedia</span>
           </div>
           <div className="kelas-grid">
-            {classCards.map((item, index) => (
-              <div key={item.title} className={`kelas-card reveal ${item.delayClass ?? ''}`.trim()}>
-                <div className={`kelas-thumb ${item.thumbClass}`}>
-                  {item.emoji}
-                  <span className={`kelas-level ${item.levelClass}`}>{item.levelLabel}</span>
-                  <span className="kelas-bookmark" onClick={(event) => { event.stopPropagation(); setBookmarkedClasses((current) => current.map((value, itemIndex) => itemIndex === index ? !value : value)); }}>{bookmarkedClasses[index] ? '??' : '??'}</span>
-                  <span className={`kelas-price ${item.priceClass}`}>{item.priceLabel}</span>
-                </div>
-                <div className="kelas-body">
-                  <div className="kelas-mentor-row"><div className="km-av" style={item.mentorStyle}>{item.mentorInitials}</div><div className="km-info"><div className="km-name">{item.mentorName}</div><div className="km-role">{item.mentorRole}</div></div></div>
-                  <div className="kelas-title">{item.title}</div>
-                  <div className="kelas-desc">{item.description}</div>
-                  <div className="kelas-tags">{item.tags.map((tag) => <span key={tag} className="ktag">{tag}</span>)}</div>
-                  <div className="kelas-footer">
-                    <div className="kelas-meta"><span className="kelas-rating">{item.rating}</span><span>{item.duration}</span><span>{item.students}</span></div>
-                    <button className="enroll-btn" type="button">Ikuti ?</button>
+            {classCards.map((item, index) => {
+              const ClassIcon = item.icon;
+              return (
+                <div key={item.title} className={`kelas-card reveal ${item.delayClass ?? ''}`.trim()}>
+                  <div className={`kelas-thumb ${item.thumbClass}`}>
+                    <ClassIcon size={54} />
+                    <span className={`kelas-level ${item.levelClass}`}>{item.levelLabel}</span>
+                    <span className="kelas-bookmark" onClick={(event) => { event.stopPropagation(); setBookmarkedClasses((current) => current.map((value, itemIndex) => itemIndex === index ? !value : value)); }}>
+                      {bookmarkedClasses[index] ? <BookmarkCheck size={14} /> : <Bookmark size={14} />}
+                    </span>
+                    <span className={`kelas-price ${item.priceClass}`}>{item.priceLabel}</span>
                   </div>
-                  {item.progress ? <div className="progress-bar"><div className="progress-fill" style={{ width: item.progress }} /></div> : null}
+                  <div className="kelas-body">
+                    <div className="kelas-mentor-row"><div className="km-av" style={item.mentorStyle}>{item.mentorInitials}</div><div className="km-info"><div className="km-name">{item.mentorName}</div><div className="km-role">{item.mentorRole}</div></div></div>
+                    <div className="kelas-title">{item.title}</div>
+                    <div className="kelas-desc">{item.description}</div>
+                    <div className="kelas-tags">{item.tags.map((tag) => <span key={tag} className="ktag">{tag}</span>)}</div>
+                    <div className="kelas-footer">
+                      <div className="kelas-meta">
+                        <span className="kelas-rating"><Star size={12} fill="currentColor" /> {item.rating}</span>
+                        <span><Clock3 size={12} /> {item.duration}</span>
+                        <span><Users size={12} /> {item.students}</span>
+                      </div>
+                      <button className="enroll-btn" type="button">Ikuti</button>
+                    </div>
+                    {item.progress ? <div className="progress-bar"><div className="progress-fill" style={{ width: item.progress }} /></div> : null}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
 
       <footer>
         <div className="footer-bottom">
-          <span>© 2025 Roompi-Hub · <Link to="/index.html">Beranda</Link></span>
-          <span>Made with ?? for UMKM Indonesia</span>
+          <span>(c) 2025 Roompi-Hub - <Link to="/index.html">Beranda</Link></span>
+          <span>Made with <Heart size={14} style={{ verticalAlign: 'text-bottom' }} /> for UMKM Indonesia</span>
         </div>
       </footer>
     </>
@@ -296,20 +344,19 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; display: flex; a
 .kelas-wrap { padding: 0 60px 60px; }
 .kelas-filter { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; align-items: center; }
 .kf-label { font-size: 13px; font-weight: 600; color: var(--muted); }
-.kf-chip { padding: 8px 18px; border-radius: 100px; font-size: 13px; font-weight: 600; border: 1.5px solid rgba(45,189,90,0.15); color: var(--muted); background: white; cursor: pointer; transition: all .2s; }
+.kf-chip { padding: 8px 18px; border-radius: 100px; font-size: 13px; font-weight: 600; border: 1.5px solid rgba(45,189,90,0.15); color: var(--muted); background: white; cursor: pointer; transition: all .2s; display: inline-flex; align-items: center; gap: 6px; }
 .kf-chip:hover, .kf-chip.active { background: var(--lime); color: var(--dark); border-color: var(--lime); }
 .kf-level { padding: 8px 18px; border-radius: 100px; font-size: 13px; font-weight: 600; border: 1.5px solid rgba(45,189,90,0.15); color: var(--muted); background: white; cursor: pointer; transition: all .2s; margin-left: auto; }
 .kf-level:hover { border-color: var(--green); }
 .mentor-section { margin-bottom: 48px; }
 .section-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 24px; }
-.section-head h2 { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 900; letter-spacing: -0.8px; color: var(--dark); }
-.see-all { font-size: 13px; font-weight: 700; color: var(--green); text-decoration: none; display: flex; align-items: center; gap: 4px; transition: gap .2s; }
-.see-all:hover { gap: 8px; }
+.section-head h2 { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 900; letter-spacing: -0.8px; color: var(--dark); display: inline-flex; align-items: center; gap: 10px; }
+.see-all { font-size: 13px; font-weight: 700; color: var(--green); text-decoration: none; }
 .mentor-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .mentor-card { background: white; border: 1px solid rgba(45,189,90,0.1); border-radius: var(--rlg); padding: 24px; text-align: center; transition: all .3s; cursor: pointer; }
 .mentor-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(10,26,15,0.1); border-color: rgba(168,255,62,0.3); }
 .mentor-avatar { width: 72px; height: 72px; border-radius: 20px; margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; color: white; position: relative; }
-.mentor-verified { position: absolute; bottom: -4px; right: -4px; width: 22px; height: 22px; background: var(--lime); border-radius: 50%; border: 2px solid white; display: flex; align-items: center; justify-content: center; font-size: 10px; }
+.mentor-verified { position: absolute; bottom: -4px; right: -4px; width: 22px; height: 22px; background: var(--lime); border-radius: 50%; border: 2px solid white; display: flex; align-items: center; justify-content: center; }
 .mentor-name { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
 .mentor-role { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
 .mentor-stats { display: flex; justify-content: center; gap: 16px; font-size: 12px; color: var(--muted); border-top: 1px solid rgba(45,189,90,0.08); padding-top: 12px; }
@@ -319,7 +366,7 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; display: flex; a
 .kelas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .kelas-card { background: white; border-radius: var(--rxl); overflow: hidden; border: 1px solid rgba(45,189,90,0.1); transition: all .35s; cursor: pointer; }
 .kelas-card:hover { transform: translateY(-6px); box-shadow: 0 24px 56px rgba(10,26,15,0.12); border-color: rgba(168,255,62,0.35); }
-.kelas-thumb { height: 196px; display: flex; align-items: center; justify-content: center; font-size: 56px; position: relative; overflow: hidden; }
+.kelas-thumb { height: 196px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
 .kt1 { background: linear-gradient(145deg, #052E10, #1A7A40); }
 .kt2 { background: linear-gradient(145deg, #0F2418, #2DBD5A); }
 .kt3 { background: linear-gradient(145deg, #071F10, #A8FF3E); }
@@ -330,6 +377,7 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; display: flex; a
 .kt8 { background: linear-gradient(145deg, #0A1A0F, #1A9944); }
 .kt9 { background: linear-gradient(145deg, #081810, #2DBD5A); }
 .kelas-thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.35) 100%); }
+.kelas-thumb svg { position: relative; z-index: 1; color: white; }
 .kelas-level { position: absolute; top: 14px; left: 14px; z-index: 1; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; }
 .lv-pemula { background: var(--lime); color: var(--dark); }
 .lv-menengah { background: rgba(255,255,255,0.2); color: white; backdrop-filter: blur(4px); }
@@ -337,7 +385,7 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; display: flex; a
 .kelas-price { position: absolute; bottom: 14px; right: 14px; z-index: 1; font-family: 'Fraunces', serif; font-size: 16px; font-weight: 900; }
 .price-free { color: var(--lime); }
 .price-paid { color: white; }
-.kelas-bookmark { position: absolute; top: 14px; right: 14px; z-index: 1; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.15); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; transition: background .2s; }
+.kelas-bookmark { position: absolute; top: 14px; right: 14px; z-index: 1; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.15); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s; color: white; }
 .kelas-bookmark:hover { background: rgba(255,255,255,0.3); }
 .kelas-body { padding: 20px 22px 22px; }
 .kelas-mentor-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
@@ -351,7 +399,7 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; display: flex; a
 .ktag { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 100px; background: var(--lime3); color: var(--green3); }
 .kelas-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid rgba(45,189,90,0.08); }
 .kelas-meta { display: flex; gap: 10px; font-size: 12px; color: var(--muted); }
-.kelas-meta span { display: flex; align-items: center; gap: 3px; }
+.kelas-meta span { display: flex; align-items: center; gap: 4px; }
 .kelas-rating { color: var(--gold); }
 .enroll-btn { background: var(--lime); color: var(--dark); font-size: 12px; font-weight: 700; padding: 8px 18px; border-radius: 100px; border: none; cursor: pointer; transition: all .25s; }
 .enroll-btn:hover { background: var(--lime2); transform: scale(1.04); }
@@ -365,5 +413,5 @@ footer { background: var(--dark); padding: 40px 60px; }
 .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; } .d4 { transition-delay: .32s; }
 ::-webkit-scrollbar { width: 5px; } ::-webkit-scrollbar-track { background: var(--off); } ::-webkit-scrollbar-thumb { background: var(--lime); border-radius: 3px; }
 @media (max-width: 1100px) { .mentor-grid, .kelas-grid, .bootcamp-banner { grid-template-columns: 1fr; } }
-@media (max-width: 720px) { nav, .page-hero, .kelas-wrap, footer { padding-left: 18px; padding-right: 18px; } .nav-links { display: none; } }
+@media (max-width: 720px) { nav, .page-hero, .kelas-wrap, footer { padding-left: 18px; padding-right: 18px; } .nav-links { display: none; } .section-head { flex-direction: column; align-items: flex-start; gap: 12px; } }
 `;

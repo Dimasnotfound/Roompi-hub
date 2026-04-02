@@ -1,4 +1,27 @@
 import type { CSSProperties } from 'react';
+import type { LucideIcon } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowUp,
+  Banknote,
+  BriefcaseBusiness,
+  Eye,
+  Flame,
+  FolderOpen,
+  Heart,
+  Lightbulb,
+  Megaphone,
+  MessageCircle,
+  MessageSquareMore,
+  MessageSquarePlus,
+  MessagesSquare,
+  PackageSearch,
+  Pin,
+  Send,
+  TrendingUp,
+  Users,
+  Clock3,
+} from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -7,6 +30,7 @@ import { useReveal } from '../hooks/useReveal';
 type Topic = {
   categoryClass: string;
   categoryLabel: string;
+  categoryIcon: LucideIcon;
   pinned?: boolean;
   title: string;
   excerpt: string;
@@ -20,54 +44,78 @@ type Topic = {
   votes: number;
 };
 
+type TabItem = {
+  icon: LucideIcon;
+  label: string;
+};
+
+type CategoryItem = {
+  icon: LucideIcon;
+  label: string;
+  count: string;
+};
+
 const topics: Topic[] = [
   {
-    categoryClass: 'cat-ide', categoryLabel: '?? Ide Bisnis', pinned: true,
-    title: 'Panduan Lengkap Memulai UMKM dari Nol — Baca Dulu Sebelum Posting!',
-    excerpt: 'Selamat datang di forum Roompi-Hub! Thread ini berisi panduan komprehensif untuk memulai perjalanan kewirausahaan kamu. Mulai dari validasi ide, riset pasar, hingga cara mendapatkan modal pertama...',
-    replies: '?? 187 Balasan', views: '??? 12.4k Views', time: '?? Admin · 3 hari lalu',
+    categoryClass: 'cat-ide', categoryLabel: 'Ide Bisnis', categoryIcon: Lightbulb, pinned: true,
+    title: 'Panduan Lengkap Memulai UMKM dari Nol - Baca Dulu Sebelum Posting!',
+    excerpt: 'Selamat datang di forum Roompi-Hub. Thread ini berisi panduan komprehensif untuk memulai perjalanan kewirausahaan kamu. Mulai dari validasi ide, riset pasar, hingga cara mendapatkan modal pertama.',
+    replies: '187 Balasan', views: '12.4k Views', time: 'Admin - 3 hari lalu',
     authorInitials: 'RH', authorStyle: { background: 'var(--lime)', color: 'var(--dark)' }, authorName: 'Roompi Admin', authorRole: 'Moderator', votes: 94,
   },
   {
-    categoryClass: 'cat-fin', categoryLabel: '?? Pendanaan',
+    categoryClass: 'cat-fin', categoryLabel: 'Pendanaan', categoryIcon: Banknote,
     title: 'Cara Scale Up Bisnis Kuliner ke Skala Nasional Tanpa Modal Besar',
-    excerpt: 'Setelah 2 tahun menjalankan usaha katering rumahan, saya berhasil expand ke 5 kota. Ini strategi yang saya pakai dan pelajaran yang saya dapat selama proses scaling...',
-    replies: '?? 34 Balasan', views: '??? 3.2k Views', time: '?? 2 jam lalu',
-    authorInitials: 'RS', authorStyle: { background: '#2DBD5A' }, authorName: 'Rina Setiawati', authorRole: 'Tenant · Gold', votes: 67,
+    excerpt: 'Setelah 2 tahun menjalankan usaha katering rumahan, saya berhasil expand ke 5 kota. Ini strategi yang saya pakai dan pelajaran yang saya dapat selama proses scaling.',
+    replies: '34 Balasan', views: '3.2k Views', time: '2 jam lalu',
+    authorInitials: 'RS', authorStyle: { background: '#2DBD5A' }, authorName: 'Rina Setiawati', authorRole: 'Tenant - Gold', votes: 67,
   },
   {
-    categoryClass: 'cat-mkt', categoryLabel: '?? Marketing',
-    title: 'Strategi TikTok untuk Bisnis Fashion Lokal — Dari 0 ke 100K Followers',
-    excerpt: 'Banyak yang tanya bagaimana saya bisa grow akun TikTok bisnis dari nol sampai 100K followers dalam 4 bulan. Di sini saya share step by step strateginya...',
-    replies: '?? 52 Balasan', views: '??? 8.7k Views', time: '?? 5 jam lalu',
+    categoryClass: 'cat-mkt', categoryLabel: 'Marketing', categoryIcon: Megaphone,
+    title: 'Strategi TikTok untuk Bisnis Fashion Lokal - Dari 0 ke 100K Followers',
+    excerpt: 'Banyak yang tanya bagaimana saya bisa grow akun TikTok bisnis dari nol sampai 100K followers dalam 4 bulan. Di sini saya share langkah dan pola kontennya.',
+    replies: '52 Balasan', views: '8.7k Views', time: '5 jam lalu',
     authorInitials: 'AB', authorStyle: { background: '#5B4FD8' }, authorName: 'Andi Baskoro', authorRole: 'Mentor Terverifikasi', votes: 52,
   },
   {
-    categoryClass: 'cat-kol', categoryLabel: '?? Kolaborasi',
-    title: 'Mencari Co-Founder untuk AgriTech Startup — Butuh Background Teknologi',
-    excerpt: 'Saya memiliki konsep bisnis di bidang pertanian presisi yang sudah tervalidasi oleh 20+ petani. Sekarang butuh co-founder dengan kemampuan software development...',
-    replies: '?? 18 Balasan', views: '??? 1.9k Views', time: '?? 8 jam lalu',
+    categoryClass: 'cat-kol', categoryLabel: 'Kolaborasi', categoryIcon: Users,
+    title: 'Mencari Co-Founder untuk AgriTech Startup - Butuh Background Teknologi',
+    excerpt: 'Saya memiliki konsep bisnis di bidang pertanian presisi yang sudah tervalidasi oleh 20+ petani. Sekarang butuh co-founder dengan kemampuan software development.',
+    replies: '18 Balasan', views: '1.9k Views', time: '8 jam lalu',
     authorInitials: 'MF', authorStyle: { background: '#1A9944' }, authorName: 'Maya Fitriani', authorRole: 'Tenant', votes: 38,
   },
   {
-    categoryClass: 'cat-wir', categoryLabel: '?? Kewirausahaan',
+    categoryClass: 'cat-wir', categoryLabel: 'Kewirausahaan', categoryIcon: BriefcaseBusiness,
     title: 'Gagal Bisnis 3 Kali, Ini yang Saya Pelajari dan Akhirnya Berhasil',
-    excerpt: 'Mungkin banyak yang takut untuk cerita pengalaman gagalnya. Tapi menurut saya ini penting untuk dibagikan supaya teman-teman bisa belajar dari kesalahan saya...',
-    replies: '?? 73 Balasan', views: '??? 14.2k Views', time: '?? 1 hari lalu',
-    authorInitials: 'YP', authorStyle: { background: '#E84393' }, authorName: 'Yusuf Pratama', authorRole: 'Tenant · Verified', votes: 29,
+    excerpt: 'Mungkin banyak yang takut untuk cerita pengalaman gagalnya. Tapi menurut saya ini penting untuk dibagikan supaya teman-teman bisa belajar dari kesalahan saya.',
+    replies: '73 Balasan', views: '14.2k Views', time: '1 hari lalu',
+    authorInitials: 'YP', authorStyle: { background: '#E84393' }, authorName: 'Yusuf Pratama', authorRole: 'Tenant - Verified', votes: 29,
   },
   {
-    categoryClass: 'cat-fin', categoryLabel: '?? Pendanaan',
-    title: 'Review Jujur KUR BRI vs KUR BNI — Pengalaman Pribadi Apply Keduanya',
-    excerpt: 'Sudah apply keduanya dan akhirnya approved. Saya mau share proses, syarat, dan pengalaman nyata saya — termasuk tips yang bikin aplikasi saya langsung lolos...',
-    replies: '?? 27 Balasan', views: '??? 5.1k Views', time: '?? 2 hari lalu',
+    categoryClass: 'cat-fin', categoryLabel: 'Pendanaan', categoryIcon: Banknote,
+    title: 'Review Jujur KUR BRI vs KUR BNI - Pengalaman Pribadi Apply Keduanya',
+    excerpt: 'Sudah apply keduanya dan akhirnya approved. Saya mau share proses, syarat, dan pengalaman nyata saya termasuk tips yang bikin aplikasi saya langsung lolos.',
+    replies: '27 Balasan', views: '5.1k Views', time: '2 hari lalu',
     authorInitials: 'SN', authorStyle: { background: '#6B4F3A' }, authorName: 'Sinta Novita', authorRole: 'Tenant', votes: 21,
   },
 ];
 
-const tabs = ['?? Terpopuler', '? Terbaru', '? Belum Terjawab', '?? Disematkan'];
-const categoryRows = ['?? Ide Bisnis', '?? Marketing', '?? Pendanaan', '?? Kolaborasi', '?? Kewirausahaan', '?? Produk & Inovasi'];
-const categoryCounts = ['128', '94', '67', '53', '41', '38'];
+const tabs: TabItem[] = [
+  { icon: TrendingUp, label: 'Terpopuler' },
+  { icon: Clock3, label: 'Terbaru' },
+  { icon: MessageCircle, label: 'Belum Terjawab' },
+  { icon: Pin, label: 'Disematkan' },
+];
+
+const categories: CategoryItem[] = [
+  { icon: Lightbulb, label: 'Ide Bisnis', count: '128' },
+  { icon: Megaphone, label: 'Marketing', count: '94' },
+  { icon: Banknote, label: 'Pendanaan', count: '67' },
+  { icon: Users, label: 'Kolaborasi', count: '53' },
+  { icon: BriefcaseBusiness, label: 'Kewirausahaan', count: '41' },
+  { icon: PackageSearch, label: 'Produk & Inovasi', count: '38' },
+];
+
 const activeMembers = [
   { initials: 'RS', color: '#2DBD5A' },
   { initials: 'AB', color: '#5B4FD8' },
@@ -82,7 +130,7 @@ const activeMembers = [
 ] as const;
 
 export function ForumPage() {
-  useDocumentTitle('Forum — Roompi-Hub');
+  useDocumentTitle('Forum - Roompi-Hub');
   useReveal();
 
   const [activeTab, setActiveTab] = useState(0);
@@ -116,74 +164,83 @@ export function ForumPage() {
       <div className="page-hero">
         <div className="page-hero-inner">
           <div>
-            <div className="page-tag">?? Komunitas</div>
+            <div className="page-tag"><MessagesSquare size={14} /> Komunitas</div>
             <h1>Forum <em>Diskusi</em><br />Member Roompi-Hub</h1>
             <p>Ruang terbuka untuk berbagi pengalaman, bertanya, dan berdiskusi tentang kewirausahaan bersama sesama member.</p>
           </div>
-          <button className="new-topic-btn" type="button" onClick={() => newTopicInputRef.current?.focus()}>?? Buat Topik Baru</button>
+          <button className="new-topic-btn" type="button" onClick={() => newTopicInputRef.current?.focus()}><MessageSquarePlus size={16} /> Buat Topik Baru</button>
         </div>
       </div>
 
       <div className="forum-stats">
-        <div className="fstat"><span className="fstat-icon">??</span><div><div className="fstat-val">2,410</div><div className="fstat-lbl">Total Topik</div></div></div>
-        <div className="fstat"><span className="fstat-icon">??</span><div><div className="fstat-val">18.6K</div><div className="fstat-lbl">Total Balasan</div></div></div>
-        <div className="fstat"><span className="fstat-icon">??</span><div><div className="fstat-val">340+</div><div className="fstat-lbl">Member Aktif</div></div></div>
-        <div className="fstat"><span className="fstat-icon">??</span><div><div className="fstat-val">42</div><div className="fstat-lbl">Topik Aktif Hari Ini</div></div></div>
+        <div className="fstat"><span className="fstat-icon"><MessagesSquare size={22} /></span><div><div className="fstat-val">2,410</div><div className="fstat-lbl">Total Topik</div></div></div>
+        <div className="fstat"><span className="fstat-icon"><MessageSquareMore size={22} /></span><div><div className="fstat-val">18.6K</div><div className="fstat-lbl">Total Balasan</div></div></div>
+        <div className="fstat"><span className="fstat-icon"><Users size={22} /></span><div><div className="fstat-val">340+</div><div className="fstat-lbl">Member Aktif</div></div></div>
+        <div className="fstat"><span className="fstat-icon"><Flame size={22} /></span><div><div className="fstat-val">42</div><div className="fstat-lbl">Topik Aktif Hari Ini</div></div></div>
       </div>
 
       <div className="forum-layout">
         <div className="forum-main">
           <div className="tab-row">
-            {tabs.map((tab, index) => (
-              <button key={tab} type="button" className={`tab ${activeTab === index ? 'active' : ''}`} onClick={() => setActiveTab(index)}>{tab}</button>
-            ))}
+            {tabs.map((tab, index) => {
+              const Icon = tab.icon;
+              return (
+                <button key={tab.label} type="button" className={`tab ${activeTab === index ? 'active' : ''}`} onClick={() => setActiveTab(index)}><Icon size={14} /> {tab.label}</button>
+              );
+            })}
           </div>
 
-          {topics.map((topic, index) => (
-            <div key={topic.title} className={`topic-item reveal ${topic.pinned ? 'pinned' : ''}`.trim()}>
-              <div className="topic-vote">
-                <button type="button" className="vote-btn" onClick={(event) => { event.stopPropagation(); updateVote(index, 1); }}>?</button>
-                <div className="vote-count">{votes[index]}</div>
-                <button type="button" className="vote-btn" onClick={(event) => { event.stopPropagation(); updateVote(index, -1); }}>?</button>
-              </div>
-              <div className="topic-body">
-                <div className="topic-meta-top">
-                  <span className={`topic-cat-badge ${topic.categoryClass}`}>{topic.categoryLabel}</span>
-                  {topic.pinned ? <span className="pin-badge">?? Disematkan</span> : null}
+          {topics.map((topic, index) => {
+            const CategoryIcon = topic.categoryIcon;
+            return (
+              <div key={topic.title} className={`topic-item reveal ${topic.pinned ? 'pinned' : ''}`.trim()}>
+                <div className="topic-vote">
+                  <button type="button" className="vote-btn" onClick={(event) => { event.stopPropagation(); updateVote(index, 1); }}><ArrowUp size={14} /></button>
+                  <div className="vote-count">{votes[index]}</div>
+                  <button type="button" className="vote-btn" onClick={(event) => { event.stopPropagation(); updateVote(index, -1); }}><ArrowDown size={14} /></button>
                 </div>
-                <div className="topic-title">{topic.title}</div>
-                <div className="topic-excerpt">{topic.excerpt}</div>
-                <div className="topic-info"><span>{topic.replies}</span><span>{topic.views}</span><span>{topic.time}</span></div>
+                <div className="topic-body">
+                  <div className="topic-meta-top">
+                    <span className={`topic-cat-badge ${topic.categoryClass}`}><CategoryIcon size={12} /> {topic.categoryLabel}</span>
+                    {topic.pinned ? <span className="pin-badge"><Pin size={12} /> Disematkan</span> : null}
+                  </div>
+                  <div className="topic-title">{topic.title}</div>
+                  <div className="topic-excerpt">{topic.excerpt}</div>
+                  <div className="topic-info"><span><MessageCircle size={12} /> {topic.replies}</span><span><Eye size={12} /> {topic.views}</span><span><Clock3 size={12} /> {topic.time}</span></div>
+                </div>
+                <div className="topic-author"><div className="author-av" style={topic.authorStyle}>{topic.authorInitials}</div><div><div className="author-name">{topic.authorName}</div><div className="author-time">{topic.authorRole}</div></div></div>
               </div>
-              <div className="topic-author"><div className="author-av" style={topic.authorStyle}>{topic.authorInitials}</div><div><div className="author-name">{topic.authorName}</div><div className="author-time">{topic.authorRole}</div></div></div>
-            </div>
-          ))}
+            );
+          })}
 
-          <div className="load-more"><button className="load-btn" type="button">Muat Lebih Banyak Topik ?</button></div>
+          <div className="load-more"><button className="load-btn" type="button">Muat Lebih Banyak Topik</button></div>
         </div>
 
         <div className="forum-sidebar">
           <div className="sidebar-card sc-dark">
-            <h4>?? Buat Topik Baru</h4>
+            <h4><MessageSquarePlus size={16} /> Buat Topik Baru</h4>
             <div className="new-topic-form">
               <input ref={newTopicInputRef} type="text" className="form-input" id="newTopicInput" placeholder="Judul topik kamu..." />
               <textarea className="form-input ta" placeholder="Isi diskusi..." />
-              <select className="form-input"><option value="">Pilih Kategori</option><option>?? Ide Bisnis</option><option>?? Marketing</option><option>?? Pendanaan</option><option>?? Kolaborasi</option><option>?? Kewirausahaan</option></select>
-              <button className="post-btn" type="button">?? Post Topik</button>
+              <select className="form-input"><option value="">Pilih Kategori</option><option>Ide Bisnis</option><option>Marketing</option><option>Pendanaan</option><option>Kolaborasi</option><option>Kewirausahaan</option></select>
+              <button className="post-btn" type="button"><Send size={14} /> Post Topik</button>
             </div>
           </div>
 
           <div className="sidebar-card">
-            <h4>?? Kategori</h4>
+            <h4><FolderOpen size={16} /> Kategori</h4>
             <div className="cat-list">
-              {categoryRows.map((row, index) => (
-                <div key={row} className="cat-row" style={activeCategory === index ? { background: 'var(--lime3)' } : undefined} onClick={() => setActiveCategory(index)}>{row} <span className="cat-cnt">{categoryCounts[index]}</span></div>
-              ))}
+              {categories.map((category, index) => {
+                const Icon = category.icon;
+                return (
+                  <div key={category.label} className="cat-row" style={activeCategory === index ? { background: 'var(--lime3)' } : undefined} onClick={() => setActiveCategory(index)}><span><Icon size={14} /> {category.label}</span> <span className="cat-cnt">{category.count}</span></div>
+                );
+              })}
             </div>
           </div>
 
           <div className="sidebar-card">
-            <h4>?? Member Aktif</h4>
+            <h4><Users size={16} /> Member Aktif</h4>
             <div className="active-members">
               {activeMembers.map((member) => (
                 <div
@@ -202,12 +259,12 @@ export function ForumPage() {
           </div>
 
           <div className="sidebar-card sc-dark">
-            <h4>?? Trending Minggu Ini</h4>
+            <h4><TrendingUp size={16} /> Trending Minggu Ini</h4>
             <div className="trending-list">
-              <div className="trend-item"><span className="trend-num">01</span><div className="trend-text"><strong>Scale Up Kuliner</strong>67 upvotes · 34 balasan</div></div>
-              <div className="trend-item"><span className="trend-num">02</span><div className="trend-text"><strong>TikTok Business</strong>52 upvotes · 52 balasan</div></div>
-              <div className="trend-item"><span className="trend-num">03</span><div className="trend-text"><strong>Gagal Bisnis 3x</strong>29 upvotes · 73 balasan</div></div>
-              <div className="trend-item"><span className="trend-num">04</span><div className="trend-text"><strong>KUR BRI vs BNI</strong>21 upvotes · 27 balasan</div></div>
+              <div className="trend-item"><span className="trend-num">01</span><div className="trend-text"><strong>Scale Up Kuliner</strong>67 upvotes - 34 balasan</div></div>
+              <div className="trend-item"><span className="trend-num">02</span><div className="trend-text"><strong>TikTok Business</strong>52 upvotes - 52 balasan</div></div>
+              <div className="trend-item"><span className="trend-num">03</span><div className="trend-text"><strong>Gagal Bisnis 3x</strong>29 upvotes - 73 balasan</div></div>
+              <div className="trend-item"><span className="trend-num">04</span><div className="trend-text"><strong>KUR BRI vs BNI</strong>21 upvotes - 27 balasan</div></div>
             </div>
           </div>
         </div>
@@ -215,8 +272,8 @@ export function ForumPage() {
 
       <footer>
         <div className="footer-bottom">
-          <span>© 2025 Roompi-Hub · <Link to="/index.html">Beranda</Link></span>
-          <span>Made with ?? for UMKM Indonesia</span>
+          <span>(c) 2025 Roompi-Hub - <Link to="/index.html">Beranda</Link></span>
+          <span>Made with <Heart size={14} style={{ verticalAlign: 'text-bottom' }} /> for UMKM Indonesia</span>
         </div>
       </footer>
     </>
@@ -259,24 +316,24 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; display: flex; a
 .forum-stats { background: var(--lime); display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
 .fstat { padding: 20px 28px; border-right: 1px solid rgba(10,26,15,0.08); display: flex; align-items: center; gap: 14px; }
 .fstat:last-child { border-right: none; }
-.fstat-icon { font-size: 22px; }
+.fstat-icon { display: inline-flex; align-items: center; justify-content: center; }
 .fstat-val { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 900; color: var(--dark); }
 .fstat-lbl { font-size: 12px; font-weight: 600; color: rgba(10,26,15,0.55); }
 .forum-layout { display: grid; grid-template-columns: 1fr 300px; gap: 32px; padding: 40px 60px; align-items: start; }
-.tab-row { display: flex; gap: 6px; margin-bottom: 24px; }
-.tab { padding: 9px 20px; border-radius: 100px; font-size: 13px; font-weight: 700; border: 1.5px solid rgba(45,189,90,0.15); color: var(--muted); background: transparent; cursor: pointer; transition: all .2s; }
+.tab-row { display: flex; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+.tab { padding: 9px 20px; border-radius: 100px; font-size: 13px; font-weight: 700; border: 1.5px solid rgba(45,189,90,0.15); color: var(--muted); background: transparent; cursor: pointer; transition: all .2s; display: inline-flex; align-items: center; gap: 6px; }
 .tab:hover, .tab.active { background: var(--lime); color: var(--dark); border-color: var(--lime); }
 .topic-item { background: white; border: 1px solid rgba(45,189,90,0.1); border-radius: var(--rlg); padding: 22px 26px; margin-bottom: 14px; display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; transition: all .3s; cursor: pointer; position: relative; overflow: hidden; }
 .topic-item::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: transparent; border-radius: 4px 0 0 4px; transition: background .2s; }
 .topic-item:hover { transform: translateX(4px); box-shadow: 0 8px 32px rgba(10,26,15,0.08); border-color: rgba(168,255,62,0.3); }
 .topic-item:hover::before, .topic-item.pinned::before { background: var(--lime); }
 .topic-vote { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 44px; }
-.vote-btn { width: 32px; height: 32px; border-radius: 10px; border: 1.5px solid rgba(45,189,90,0.15); background: transparent; cursor: pointer; font-size: 14px; transition: all .2s; display: flex; align-items: center; justify-content: center; }
+.vote-btn { width: 32px; height: 32px; border-radius: 10px; border: 1.5px solid rgba(45,189,90,0.15); background: transparent; cursor: pointer; transition: all .2s; display: flex; align-items: center; justify-content: center; }
 .vote-btn:hover { background: var(--lime3); border-color: var(--lime); }
 .vote-count { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 700; color: var(--dark); }
 .topic-body { min-width: 0; }
 .topic-meta-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
-.topic-cat-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 100px; }
+.topic-cat-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 100px; display: inline-flex; align-items: center; gap: 4px; }
 .cat-ide { background: rgba(168,255,62,0.2); color: var(--green3); }
 .cat-mkt { background: rgba(91,79,216,0.1); color: #5B4FD8; }
 .cat-fin { background: rgba(232,197,71,0.15); color: #B8920A; }
@@ -293,11 +350,12 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; display: flex; a
 .author-time { font-size: 11px; color: var(--muted); }
 .forum-sidebar { position: sticky; top: 100px; display: flex; flex-direction: column; gap: 20px; }
 .sidebar-card { background: white; border: 1px solid rgba(45,189,90,0.1); border-radius: var(--rlg); padding: 24px; }
-.sidebar-card h4 { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 16px; }
+.sidebar-card h4 { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 16px; display: inline-flex; align-items: center; gap: 8px; }
 .sc-dark { background: var(--dark); }
 .sc-dark h4 { color: white; }
 .cat-list { display: flex; flex-direction: column; gap: 8px; }
 .cat-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 500; color: var(--text); cursor: pointer; transition: all .2s; }
+.cat-row span { display: inline-flex; align-items: center; gap: 6px; }
 .cat-row:hover { background: var(--lime3); }
 .cat-cnt { font-size: 11px; background: rgba(168,255,62,0.25); color: var(--green3); padding: 2px 8px; border-radius: 100px; font-weight: 700; }
 .active-members { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
@@ -314,7 +372,7 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; display: flex; a
 .form-input::placeholder { color: rgba(197,255,107,0.3); }
 .form-input:focus { border-color: var(--lime); }
 .form-input.ta { height: 80px; resize: none; }
-.post-btn { background: var(--lime); color: var(--dark); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 13px; padding: 10px 20px; border-radius: 100px; border: none; cursor: pointer; width: 100%; transition: all .2s; }
+.post-btn { background: var(--lime); color: var(--dark); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 13px; padding: 10px 20px; border-radius: 100px; border: none; cursor: pointer; width: 100%; transition: all .2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .post-btn:hover { background: var(--lime2); }
 .load-more { text-align: center; padding: 20px 0 40px; }
 .load-btn { background: white; color: var(--dark); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 14px; padding: 13px 32px; border-radius: 100px; border: 1.5px solid rgba(45,189,90,0.2); cursor: pointer; transition: all .3s; }

@@ -1,16 +1,17 @@
 import type { CSSProperties } from 'react';
+import type { LucideIcon } from 'lucide-react';
+import { Coffee, CupSoda, Heart, ImageUp, Monitor, Package2, Search, Shirt, ShoppingBag, Sparkles, Star, Upload } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useReveal } from '../hooks/useReveal';
 
 type ProductItem = {
-  emoji: string;
+  icon: LucideIcon;
   imageClass: string;
   badge?: { className: string; label: string };
   category: string;
   name: string;
-  rating: string;
   ratingCount: string;
   seller: string;
   sellerAvatar: string;
@@ -20,14 +21,18 @@ type ProductItem = {
   delayClass?: string;
 };
 
+type CategoryItem = {
+  icon: LucideIcon;
+  label: string;
+};
+
 const products: ProductItem[] = [
   {
-    emoji: '??',
+    icon: CupSoda,
     imageClass: 'pimg1',
     badge: { className: 'badge-new', label: 'Baru' },
     category: 'Kuliner',
     name: 'Teh Herbal Premium Nusantara',
-    rating: '?????',
     ratingCount: '4.9 (128)',
     seller: "Rina's Herbal",
     sellerAvatar: 'RS',
@@ -36,12 +41,11 @@ const products: ProductItem[] = [
     strikePrice: 'Rp 60.000',
   },
   {
-    emoji: '??',
+    icon: Shirt,
     imageClass: 'pimg2',
-    badge: { className: 'badge-hot', label: '?? Hot' },
+    badge: { className: 'badge-hot', label: 'Hot' },
     category: 'Fashion',
     name: 'Batik Kontemporer Series Loka',
-    rating: '?????',
     ratingCount: '4.8 (94)',
     seller: 'Atelier Batik',
     sellerAvatar: 'AB',
@@ -50,12 +54,11 @@ const products: ProductItem[] = [
     delayClass: 'reveal-delay-1',
   },
   {
-    emoji: '??',
+    icon: Monitor,
     imageClass: 'pimg3',
     badge: { className: 'badge-sale', label: 'DISKON' },
     category: 'Digital',
     name: 'Template Bisnis Plan Canva Pro',
-    rating: '?????',
     ratingCount: '4.7 (67)',
     seller: 'DigitalWorks',
     sellerAvatar: 'DK',
@@ -65,12 +68,11 @@ const products: ProductItem[] = [
     delayClass: 'reveal-delay-2',
   },
   {
-    emoji: '??',
+    icon: Sparkles,
     imageClass: 'pimg4',
     badge: { className: 'badge-new', label: 'Baru' },
     category: 'Kecantikan',
     name: 'Serum Vitamin C Alami Local Brand',
-    rating: '?????',
     ratingCount: '4.9 (203)',
     seller: 'GlowLocal',
     sellerAvatar: 'YP',
@@ -79,11 +81,10 @@ const products: ProductItem[] = [
     delayClass: 'reveal-delay-3',
   },
   {
-    emoji: '??',
+    icon: Package2,
     imageClass: 'pimg5',
     category: 'Kerajinan',
     name: 'Anyaman Rotan Custom Minimalis',
-    rating: '?????',
     ratingCount: '5.0 (41)',
     seller: 'Rattan Co.',
     sellerAvatar: 'MF',
@@ -92,12 +93,11 @@ const products: ProductItem[] = [
     delayClass: 'reveal-delay-4',
   },
   {
-    emoji: '?',
+    icon: Coffee,
     imageClass: 'pimg6',
-    badge: { className: 'badge-hot', label: '?? Hot' },
+    badge: { className: 'badge-hot', label: 'Hot' },
     category: 'Kuliner',
     name: 'Kopi Robusta Flores Single Origin',
-    rating: '?????',
     ratingCount: '4.9 (156)',
     seller: 'NusaBean',
     sellerAvatar: 'SN',
@@ -108,14 +108,21 @@ const products: ProductItem[] = [
   },
 ];
 
-const filterChips = ['Semua', '?? Kuliner', '?? Fashion', '?? Digital', '?? Kerajinan', '?? Lainnya'];
-const sidebarCategories = [
-  '??? Semua Produk',
-  '?? Kuliner',
-  '?? Fashion',
-  '?? Digital',
-  '?? Kerajinan',
-  '?? Lainnya',
+const filterChips: CategoryItem[] = [
+  { icon: ShoppingBag, label: 'Semua' },
+  { icon: CupSoda, label: 'Kuliner' },
+  { icon: Shirt, label: 'Fashion' },
+  { icon: Monitor, label: 'Digital' },
+  { icon: Package2, label: 'Kerajinan' },
+  { icon: Sparkles, label: 'Lainnya' },
+];
+const sidebarCategories: CategoryItem[] = [
+  { icon: ShoppingBag, label: 'Semua Produk' },
+  { icon: CupSoda, label: 'Kuliner' },
+  { icon: Shirt, label: 'Fashion' },
+  { icon: Monitor, label: 'Digital' },
+  { icon: Package2, label: 'Kerajinan' },
+  { icon: Sparkles, label: 'Lainnya' },
 ];
 const sidebarCounts = ['580', '142', '98', '76', '64', '200'];
 
@@ -156,7 +163,7 @@ export function ProductsPage() {
       <div className="page-hero">
         <div className="page-hero-inner">
           <div>
-            <div className="page-tag">??? Marketplace</div>
+            <div className="page-tag"><ShoppingBag size={14} /> Marketplace</div>
             <h1>
               Produk dari
               <br />
@@ -172,18 +179,21 @@ export function ProductsPage() {
 
       <div className="filter-bar">
         <span className="filter-label">Kategori:</span>
-        {filterChips.map((chip, index) => (
+        {filterChips.map((chip, index) => {
+          const Icon = chip.icon;
+          return (
           <button
-            key={chip}
+            key={chip.label}
             type="button"
             className={`filter-chip ${activeFilter === index ? 'active' : ''}`}
             onClick={() => setActiveFilter(index)}
           >
-            {chip}
+            <Icon size={14} /> {chip.label}
           </button>
-        ))}
+          );
+        })}
         <div className="filter-search">
-          <span>??</span>
+          <Search size={14} />
           <input type="text" placeholder="Cari produk..." />
         </div>
       </div>
@@ -192,15 +202,18 @@ export function ProductsPage() {
         <div className="sidebar">
           <div className="sidebar-section">
             <h3>Kategori</h3>
-            {sidebarCategories.map((category, index) => (
+            {sidebarCategories.map((category, index) => {
+              const Icon = category.icon;
+              return (
               <div
-                key={category}
+                key={category.label}
                 className={`cat-item ${activeCategory === index ? 'active' : ''}`}
                 onClick={() => setActiveCategory(index)}
               >
-                {category} <span className="cat-count">{sidebarCounts[index]}</span>
+                <span><Icon size={14} /> {category.label}</span> <span className="cat-count">{sidebarCounts[index]}</span>
               </div>
-            ))}
+              );
+            })}
           </div>
           <div className="sidebar-section">
             <h3>Rentang Harga</h3>
@@ -211,9 +224,9 @@ export function ProductsPage() {
           </div>
           <div className="sidebar-section">
             <h3>Rating</h3>
-            <div className="cat-item">????? 5 bintang</div>
-            <div className="cat-item">???? 4+ bintang</div>
-            <div className="cat-item">??? 3+ bintang</div>
+            <div className="cat-item"><span><Star size={14} /> 5 bintang</span></div>
+            <div className="cat-item"><span><Star size={14} /> 4+ bintang</span></div>
+            <div className="cat-item"><span><Star size={14} /> 3+ bintang</span></div>
           </div>
         </div>
 
@@ -230,10 +243,12 @@ export function ProductsPage() {
           </div>
 
           <div className="produk-grid">
-            {products.map((product, index) => (
+            {products.map((product, index) => {
+              const ProductIcon = product.icon;
+              return (
               <div key={product.name} className={`produk-card reveal ${product.delayClass ?? ''}`.trim()}>
                 <div className={`produk-img ${product.imageClass}`}>
-                  {product.emoji}
+                  <ProductIcon size={60} />
                   {product.badge ? <span className={`produk-badge ${product.badge.className}`}>{product.badge.label}</span> : null}
                   <div
                     className="produk-fav"
@@ -242,13 +257,13 @@ export function ProductsPage() {
                       toggleFavorite(index);
                     }}
                   >
-                    {favorites[index] ? '??' : '??'}
+                    <Heart size={16} fill={favorites[index] ? 'currentColor' : 'none'} />
                   </div>
                 </div>
                 <div className="produk-body">
                   <div className="produk-cat">{product.category}</div>
                   <div className="produk-name">{product.name}</div>
-                  <div className="produk-rating"><span className="stars">{product.rating}</span> {product.ratingCount}</div>
+                  <div className="produk-rating"><span className="stars"><Star size={13} fill="currentColor" /></span> {product.ratingCount}</div>
                   <div className="produk-seller"><div className="seller-av" style={product.sellerStyle}>{product.sellerAvatar}</div> {product.seller}</div>
                   <div className="produk-footer">
                     <div className="produk-price">{product.price}{product.strikePrice ? <span>{product.strikePrice}</span> : null}</div>
@@ -256,7 +271,8 @@ export function ProductsPage() {
                   </div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
@@ -289,11 +305,11 @@ export function ProductsPage() {
           </div>
           <div className="form-group">
             <label>Foto Produk</label>
-            <div className="img-upload-area">??? <p>Klik untuk upload foto produk</p><input type="file" accept="image/*" style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer', width: '100%', height: '100%' }} /></div>
+            <div className="img-upload-area"><ImageUp size={28} /> <p>Klik untuk upload foto produk</p><input type="file" accept="image/*" style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer', width: '100%', height: '100%' }} /></div>
           </div>
           <div className="modal-actions">
             <button className="modal-cancel" type="button" onClick={() => setModalOpen(false)}>Batal</button>
-            <button className="modal-submit" type="button">?? Upload Produk</button>
+            <button className="modal-submit" type="button"><Upload size={16} /> Upload Produk</button>
           </div>
         </div>
       </div>
@@ -301,7 +317,7 @@ export function ProductsPage() {
       <footer>
         <div className="footer-bottom">
           <span>© 2025 Roompi-Hub · <Link to="/index.html">Beranda</Link></span>
-          <span>Made with ?? for UMKM Indonesia</span>
+          <span>Made with <Heart size={14} style={{ verticalAlign: 'text-bottom' }} /> for UMKM Indonesia</span>
         </div>
       </footer>
     </>
@@ -394,6 +410,7 @@ nav {
   border: 1.5px solid rgba(45,189,90,0.15);
   color: var(--muted); background: transparent;
   cursor: pointer; transition: all .2s;
+  display: inline-flex; align-items: center; gap: 6px;
 }
 .filter-chip:hover, .filter-chip.active { background: var(--lime); color: var(--dark); border-color: var(--lime); }
 .filter-search {
@@ -431,6 +448,7 @@ nav {
   font-size: 14px; font-weight: 500; color: var(--text);
   cursor: pointer; transition: all .2s;
 }
+.cat-item span { display: inline-flex; align-items: center; gap: 6px; }
 .cat-item:hover, .cat-item.active { background: var(--lime3); color: var(--green3); }
 .cat-item.active { font-weight: 700; }
 .cat-count { font-size: 12px; background: rgba(168,255,62,0.3); color: var(--green3); padding: 2px 8px; border-radius: 100px; font-weight: 600; }
@@ -460,7 +478,6 @@ nav {
 .produk-img {
   height: 200px; position: relative; overflow: hidden;
   display: flex; align-items: center; justify-content: center;
-  font-size: 60px;
 }
 .pimg1 { background: linear-gradient(135deg, #E8F9EE, #C5FFD4); }
 .pimg2 { background: linear-gradient(135deg, #FFF8E8, #FFE8B2); }
@@ -503,6 +520,7 @@ nav {
 .produk-add:hover { background: var(--lime2); transform: scale(1.05); }
 .produk-rating { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); margin-bottom: 12px; }
 .stars { color: #F5A623; letter-spacing: -1px; }
+.stars svg, .produk-fav svg, .filter-search svg, .img-upload-area svg, .page-tag svg { flex-shrink: 0; }
 .modal-overlay {
   position: fixed; inset: 0; z-index: 1000;
   background: rgba(10,26,15,0.6); backdrop-filter: blur(4px);
@@ -554,3 +572,4 @@ footer { background: var(--dark); padding: 40px 60px; }
 @media (max-width: 1100px) { .produk-layout, .produk-grid { grid-template-columns: 1fr; } .sidebar { position: static; padding-right: 0; margin-bottom: 24px; } }
 @media (max-width: 720px) { nav, .page-hero, .filter-bar, .produk-layout, footer { padding-left: 18px; padding-right: 18px; } .nav-links { display: none; } }
 `;
+
