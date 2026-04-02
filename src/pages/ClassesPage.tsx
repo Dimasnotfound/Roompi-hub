@@ -171,7 +171,6 @@ export function ClassesPage() {
           <div>
             <div className="page-tag"><GraduationCap size={14} /> Kelas Kewirausahaan</div>
             <h1>Belajar dari<br /><em>Mentor Terbaik</em></h1>
-            <p>Ratusan kelas dari mentor berpengalaman di bidang kewirausahaan, siap membantumu dari nol sampai sukses.</p>
           </div>
           <a href="#" className="become-mentor-btn"><BadgeCheck size={16} /> Jadi Mentor</a>
         </div>

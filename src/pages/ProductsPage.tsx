@@ -170,7 +170,6 @@ export function ProductsPage() {
               <br />
               <em>Tenant Terbaik</em>
             </h1>
-            <p>Temukan produk inovatif dari ratusan tenant Roompi-Hub. Dari kuliner, fashion, hingga produk digital.</p>
           </div>
           <button className="upload-btn" type="button" onClick={() => setModalOpen(true)}>
             + Upload Produk Saya

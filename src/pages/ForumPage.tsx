@@ -13,16 +13,14 @@ import {
   Megaphone,
   MessageCircle,
   MessageSquareMore,
-  MessageSquarePlus,
   MessagesSquare,
   PackageSearch,
   Pin,
-  Send,
   TrendingUp,
   Users,
   Clock3,
 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { routes } from '../lib/routes';
@@ -137,8 +135,6 @@ export function ForumPage() {
   const [activeTab, setActiveTab] = useState(0);
   const [votes, setVotes] = useState<number[]>(() => topics.map((topic) => topic.votes));
   const [activeCategory, setActiveCategory] = useState<number | null>(null);
-  const newTopicInputRef = useRef<HTMLInputElement>(null);
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -167,9 +163,7 @@ export function ForumPage() {
           <div>
             <div className="page-tag"><MessagesSquare size={14} /> Komunitas</div>
             <h1>Forum <em>Diskusi</em><br />Member Roompi-Hub</h1>
-            <p>Ruang terbuka untuk berbagi pengalaman, bertanya, dan berdiskusi tentang kewirausahaan bersama sesama member.</p>
           </div>
-          <button className="new-topic-btn" type="button" onClick={() => newTopicInputRef.current?.focus()}><MessageSquarePlus size={16} /> Buat Topik Baru</button>
         </div>
       </div>
 
@@ -218,16 +212,6 @@ export function ForumPage() {
         </div>
 
         <div className="forum-sidebar">
-          <div className="sidebar-card sc-dark">
-            <h4><MessageSquarePlus size={16} /> Buat Topik Baru</h4>
-            <div className="new-topic-form">
-              <input ref={newTopicInputRef} type="text" className="form-input" id="newTopicInput" placeholder="Judul topik kamu..." />
-              <textarea className="form-input ta" placeholder="Isi diskusi..." />
-              <select className="form-input"><option value="">Pilih Kategori</option><option>Ide Bisnis</option><option>Marketing</option><option>Pendanaan</option><option>Kolaborasi</option><option>Kewirausahaan</option></select>
-              <button className="post-btn" type="button"><Send size={14} /> Post Topik</button>
-            </div>
-          </div>
-
           <div className="sidebar-card">
             <h4><FolderOpen size={16} /> Kategori</h4>
             <div className="cat-list">
