@@ -180,7 +180,7 @@ export function HomePage() {
           Roompi-Hub <span className="logo-pill">Beta</span>
         </Link>
         <ul className="nav-links">
-          <li><Link to={routes.home} className="active">Home</Link></li>
+          <li><Link to={routes.home} className="active">Siswa Belajar</Link></li>
           <li><Link to={routes.products}>Produk</Link></li>
           <li><Link to={routes.forum}>Forum</Link></li>
           <li><Link to={routes.classes}>Kelas</Link></li>

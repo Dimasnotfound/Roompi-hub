@@ -157,7 +157,7 @@ export function ClassesPage() {
       <nav>
         <Link to={routes.home} className="logo">Roompi-Hub <span className="logo-pill">Beta</span></Link>
         <ul className="nav-links">
-          <li><Link to={routes.home}>Home</Link></li>
+          <li><Link to={routes.home}>Siswa Belajar</Link></li>
           <li><Link to={routes.products}>Produk</Link></li>
           <li><Link to={routes.forum}>Forum</Link></li>
           <li><Link to={routes.classes} className="active">Kelas</Link></li>

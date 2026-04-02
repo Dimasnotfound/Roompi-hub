@@ -153,7 +153,7 @@ export function ProductsPage() {
           Roompi-Hub <span className="logo-pill">Beta</span>
         </Link>
         <ul className="nav-links">
-          <li><Link to={routes.home}>Home</Link></li>
+          <li><Link to={routes.home}>Siswa Belajar</Link></li>
           <li><Link to={routes.products} className="active">Produk</Link></li>
           <li><Link to={routes.forum}>Forum</Link></li>
           <li><Link to={routes.classes}>Kelas</Link></li>
