@@ -19,6 +19,7 @@ import {
 import { ChangeEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { routes } from '../lib/routes';
 import { useReveal } from '../hooks/useReveal';
 
 type FeatureCard = {
@@ -45,7 +46,7 @@ const featureCards: FeatureCard[] = [
     title: 'Marketplace Produk',
     description:
       'Upload dan promosikan produk bisnis kamu kepada seluruh komunitas. Temukan pembeli, reseller, dan mitra kolaborasi.',
-    href: '/produk.html',
+    href: routes.products,
     label: 'Lihat Produk',
     delayClass: '',
   },
@@ -54,7 +55,7 @@ const featureCards: FeatureCard[] = [
     title: 'Forum Diskusi',
     description:
       'Ruang terbuka untuk berbagi pengalaman, bertanya, dan berdiskusi tentang dunia kewirausahaan bersama sesama member.',
-    href: '/forum.html',
+    href: routes.forum,
     label: 'Masuk Forum',
     delayClass: 'reveal-delay-1',
   },
@@ -63,7 +64,7 @@ const featureCards: FeatureCard[] = [
     title: 'Kelas Kewirausahaan',
     description:
       'Ikuti kelas dari mentor berpengalaman. Dari branding, keuangan, hingga strategi digital marketing untuk bisnis kamu.',
-    href: '/kelas.html',
+    href: routes.classes,
     label: 'Lihat Kelas',
     delayClass: 'reveal-delay-2',
   },
@@ -175,14 +176,14 @@ export function HomePage() {
       <style>{homeStyles}</style>
 
       <nav id="navbar" className={isScrolled ? 'scrolled' : ''}>
-        <Link to="/index.html" className="logo">
+        <Link to={routes.home} className="logo">
           Roompi-Hub <span className="logo-pill">Beta</span>
         </Link>
         <ul className="nav-links">
-          <li><Link to="/index.html" className="active">Home</Link></li>
-          <li><Link to="/produk.html">Produk</Link></li>
-          <li><Link to="/forum.html">Forum</Link></li>
-          <li><Link to="/kelas.html">Kelas</Link></li>
+          <li><Link to={routes.home} className="active">Home</Link></li>
+          <li><Link to={routes.products}>Produk</Link></li>
+          <li><Link to={routes.forum}>Forum</Link></li>
+          <li><Link to={routes.classes}>Kelas</Link></li>
           <li><a href="#" className="nav-cta">Bergabung</a></li>
         </ul>
       </nav>
@@ -205,10 +206,10 @@ export function HomePage() {
             kewirausahaan Indonesia yang lebih maju.
           </p>
           <div className="hero-actions">
-            <Link to="/kelas.html" className="btn-primary">
+            <Link to={routes.classes} className="btn-primary">
               <GraduationCap size={18} /> Mulai Belajar
             </Link>
-            <Link to="/produk.html" className="btn-outline">
+            <Link to={routes.products} className="btn-outline">
               Jelajahi Produk <ArrowRight size={16} />
             </Link>
           </div>
@@ -356,7 +357,7 @@ export function HomePage() {
           <a href="#" className="btn-dark">
             <Rocket size={18} /> Daftar Sekarang
           </a>
-          <Link to="/kelas.html" className="btn-ghost-dark">
+            <Link to={routes.classes} className="btn-ghost-dark">
             Jelajahi Kelas <ArrowRight size={16} />
           </Link>
         </div>
@@ -375,10 +376,10 @@ export function HomePage() {
           <div className="footer-col">
             <h5>Platform</h5>
             <ul>
-              <li><Link to="/index.html">Beranda</Link></li>
-              <li><Link to="/produk.html">Produk</Link></li>
-              <li><Link to="/forum.html">Forum</Link></li>
-              <li><Link to="/kelas.html">Kelas</Link></li>
+              <li><Link to={routes.home}>Beranda</Link></li>
+              <li><Link to={routes.products}>Produk</Link></li>
+              <li><Link to={routes.forum}>Forum</Link></li>
+              <li><Link to={routes.classes}>Kelas</Link></li>
             </ul>
           </div>
           <div className="footer-col">

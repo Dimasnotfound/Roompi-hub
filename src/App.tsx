@@ -3,20 +3,28 @@ import { ClassesPage } from './pages/ClassesPage';
 import { ForumPage } from './pages/ForumPage';
 import { HomePage } from './pages/HomePage';
 import { ProductsPage } from './pages/ProductsPage';
+import { legacyRoutes, routes } from './lib/routes';
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/index.html" element={<HomePage />} />
-        <Route path="/produk" element={<Navigate to="/produk.html" replace />} />
-        <Route path="/produk.html" element={<ProductsPage />} />
-        <Route path="/forum" element={<Navigate to="/forum.html" replace />} />
-        <Route path="/forum.html" element={<ForumPage />} />
-        <Route path="/kelas" element={<Navigate to="/kelas.html" replace />} />
-        <Route path="/kelas.html" element={<ClassesPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path={routes.home} element={<HomePage />} />
+        <Route path={routes.homeAlias} element={<Navigate to={routes.home} replace />} />
+
+        <Route path={routes.products} element={<ProductsPage />} />
+        <Route path={routes.forum} element={<ForumPage />} />
+        <Route path={routes.classes} element={<ClassesPage />} />
+
+        <Route path={legacyRoutes.home} element={<Navigate to={routes.home} replace />} />
+        <Route path="/produk" element={<Navigate to={routes.products} replace />} />
+        <Route path={legacyRoutes.products} element={<Navigate to={routes.products} replace />} />
+        <Route path="/forum" element={<Navigate to={routes.forum} replace />} />
+        <Route path={legacyRoutes.forum} element={<Navigate to={routes.forum} replace />} />
+        <Route path="/kelas" element={<Navigate to={routes.classes} replace />} />
+        <Route path={legacyRoutes.classes} element={<Navigate to={routes.classes} replace />} />
+
+        <Route path="*" element={<Navigate to={routes.home} replace />} />
       </Routes>
     </BrowserRouter>
   );

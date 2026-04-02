@@ -4,6 +4,7 @@ import { Coffee, CupSoda, Heart, ImageUp, Monitor, Package2, Search, Shirt, Shop
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { routes } from '../lib/routes';
 import { useReveal } from '../hooks/useReveal';
 
 type ProductItem = {
@@ -148,14 +149,14 @@ export function ProductsPage() {
       <style>{productsStyles}</style>
 
       <nav>
-        <Link to="/index.html" className="logo">
+        <Link to={routes.home} className="logo">
           Roompi-Hub <span className="logo-pill">Beta</span>
         </Link>
         <ul className="nav-links">
-          <li><Link to="/index.html">Home</Link></li>
-          <li><Link to="/produk.html" className="active">Produk</Link></li>
-          <li><Link to="/forum.html">Forum</Link></li>
-          <li><Link to="/kelas.html">Kelas</Link></li>
+          <li><Link to={routes.home}>Home</Link></li>
+          <li><Link to={routes.products} className="active">Produk</Link></li>
+          <li><Link to={routes.forum}>Forum</Link></li>
+          <li><Link to={routes.classes}>Kelas</Link></li>
           <li><a href="#" className="nav-cta">Bergabung</a></li>
         </ul>
       </nav>
@@ -316,7 +317,7 @@ export function ProductsPage() {
 
       <footer>
         <div className="footer-bottom">
-          <span>© 2025 Roompi-Hub · <Link to="/index.html">Beranda</Link></span>
+          <span>© 2025 Roompi-Hub · <Link to={routes.home}>Beranda</Link></span>
           <span>Made with <Heart size={14} style={{ verticalAlign: 'text-bottom' }} /> for UMKM Indonesia</span>
         </div>
       </footer>

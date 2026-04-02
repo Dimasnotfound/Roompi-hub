@@ -24,6 +24,7 @@ import {
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { routes } from '../lib/routes';
 import { useReveal } from '../hooks/useReveal';
 
 type Mentor = {
@@ -154,12 +155,12 @@ export function ClassesPage() {
       <style>{classesStyles}</style>
 
       <nav>
-        <Link to="/index.html" className="logo">Roompi-Hub <span className="logo-pill">Beta</span></Link>
+        <Link to={routes.home} className="logo">Roompi-Hub <span className="logo-pill">Beta</span></Link>
         <ul className="nav-links">
-          <li><Link to="/index.html">Home</Link></li>
-          <li><Link to="/produk.html">Produk</Link></li>
-          <li><Link to="/forum.html">Forum</Link></li>
-          <li><Link to="/kelas.html" className="active">Kelas</Link></li>
+          <li><Link to={routes.home}>Home</Link></li>
+          <li><Link to={routes.products}>Produk</Link></li>
+          <li><Link to={routes.forum}>Forum</Link></li>
+          <li><Link to={routes.classes} className="active">Kelas</Link></li>
           <li><a href="#" className="nav-cta">Bergabung</a></li>
         </ul>
       </nav>
@@ -280,7 +281,7 @@ export function ClassesPage() {
 
       <footer>
         <div className="footer-bottom">
-          <span>(c) 2025 Roompi-Hub - <Link to="/index.html">Beranda</Link></span>
+          <span>(c) 2025 Roompi-Hub - <Link to={routes.home}>Beranda</Link></span>
           <span>Made with <Heart size={14} style={{ verticalAlign: 'text-bottom' }} /> for UMKM Indonesia</span>
         </div>
       </footer>
