@@ -622,7 +622,8 @@ h1 .accent { color: var(--green); font-style: italic; }
 .stat-icon {
   width: 40px; height: 40px;
   border-radius: 12px;
-  background: rgba(123,190,112,0.12);
+  background: rgba(255,255,255,0.12);
+  color: white;
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 4px;
 }
@@ -630,19 +631,19 @@ h1 .accent { color: var(--green); font-style: italic; }
   font-family: 'Fraunces', serif;
   font-weight: 900;
   font-size: 38px;
-  color: var(--lime);
+  color: white;
   letter-spacing: -1.5px;
   line-height: 1;
 }
 .stat-label {
   font-size: 13px;
   font-weight: 500;
-  color: rgba(198,225,189,0.6);
+  color: white;
   line-height: 1.4;
 }
 .stat-sub {
   font-size: 11px;
-  color: rgba(123,190,112,0.35);
+  color: rgba(255,255,255,0.8);
   font-weight: 400;
 }
 .section-wrap { padding: 80px 60px; }
