@@ -7,7 +7,7 @@ body,
 }
 
 body {
-  background: #f4fbf6;
+  background: #eef3ec;
   font-family: system-ui, sans-serif;
   overflow-x: hidden;
 }
@@ -19,3 +19,4 @@ body {
 a {
   color: inherit;
 }
+
